@@ -1,6 +1,10 @@
 package uk.ac.city.kg.validation;
 
 
+import java.nio.file.FileSystems;
+import java.io.File;
+
+import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
 
@@ -24,8 +28,6 @@ public class TestConstraintValidator extends ConstraintValidator{
 		String text_constraint_rules = RuleHelperExtended.getTextAndPrefixes(constraint_creator.getDataConstraintsClauses());
 		Utility.println(text_constraint_rules);
 		
-		//constraint_creator.
-		
 		
 	}
 
@@ -41,5 +43,23 @@ public class TestConstraintValidator extends ConstraintValidator{
 		// TODO Auto-generated method stub
 		
 	}
+	
+	
+    public static void main(String[] args) throws Exception {
+    	
+    	 String userDirectory = FileSystems.getDefault()
+ 	            .getPath("")
+ 	           .toAbsolutePath()
+ 	            .toString();	        
+    	 System.out.println(userDirectory);
+    	
+    	OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(userDirectory + "/data/projection/testVQS02_top-bottom-propagation.owl"));
+    	
+    	TestConstraintValidator validator_test = new TestConstraintValidator(onto);
+    	
+    	validator_test.performDataConstraintValidation();
+    	
+    }
+
 
 }
