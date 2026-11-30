@@ -17,7 +17,6 @@ import org.semanticweb.owlapi.model.OWLOntologyManager;
 import uk.ac.city.kg.validation.clause.RuleHelperExtended;
 import uk.ac.city.kg.validation.rdfox.ConstraintCreatorForRDFox;
 import uk.ac.city.kg.validation.rdfox.RDFoxBasedConstraintValidator;
-import uk.ac.city.kg.validation.rdfox.TestConstraintValidator;
 import uk.ac.city.kg.validation.utils.Utility;
 
 /**

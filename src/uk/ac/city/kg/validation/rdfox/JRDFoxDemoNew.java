@@ -30,6 +30,7 @@ import tech.oxfordsemantic.jrdfox.exceptions.JRDFoxException;
 
 /**
  * You need to import the lib/JRDFox.jar within the downloaded RDFox folder. 
+ * Tested with RDFox 7.7
  */
 public class JRDFoxDemoNew {
 
