@@ -8,6 +8,8 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +25,7 @@ import tech.oxfordsemantic.jrdfox.client.ServerConnection;
 import tech.oxfordsemantic.jrdfox.client.TransactionType;
 import tech.oxfordsemantic.jrdfox.client.UpdateType;
 import tech.oxfordsemantic.jrdfox.exceptions.JRDFoxException;
+//import tech.oxfordsemantic.jrdfox.client.coConnectionFactory;
 
 
 /**
@@ -56,12 +59,29 @@ public class JRDFoxDemoNew {
         // this can be done, the data store must be created. Hence, we will connect to the server
         // first as server connections allow manipulating data stores. All connections should be closed
         // once they are not to be used any more in order to prevent resource leaks. Server and data
-        // store connections implement the AutoCloseable interface so they can be used in
+        // store connections implement the AutoCloseable interface so they can be used in   	    	
         // try-with-resources statements.
+    	
+    	String licenseContent = Files.readString(Path.of("C:/Users/Ernes/RDFox_OST/RDFox-win64-x86_64-7.7/RDFox.lic"));
+    	
+    	Map<String, String> serverParams = new HashMap<>();
+    	serverParams.put("license.content", licenseContent);
+
+    	// 1. Explicitly start the local server with your license parameter    	
+    	RDFoxServer.start(serverParams);
+    	
+    	if (RDFoxServer.getNumberOfRoles() == 0) {
+    	    String roleName = "guest";
+    	    String password = "guest";
+    	    RDFoxServer.createFirstRole(roleName, password);
+    	}
+    	
+    	
         try (ServerConnection serverConnection = RDFoxServer.newServerConnection("guest", "guest")) {
 
+        	        	
             // We create a data store using the default value for the "type" parameter, which is "parallel-nn".
-            serverConnection.createDataStore("example", Collections.emptyMap());
+            serverConnection.createDataStore("example", Collections.emptyMap()); //
             
 
             // We next specify how many threads the server should use during import of data and reasoning.
@@ -111,6 +131,7 @@ public class JRDFoxDemoNew {
 
                 System.out.println("Adding the ontology to the store...");
                 //try (InputStream inputStream = new BufferedInputStream(JRDFoxDemo.class.getResourceAsStream("/files/lab10/rdfox/univ-bench.owl"))) {
+                //MUST FUNCTIONAL SYNTAX 
                 try (InputStream inputStream = new BufferedInputStream(new FileInputStream(userDirectory + "/data/rdfox-test/univ-bench.owl"))) {
                     dataStoreConnection.importData(UpdateType.ADDITION, inputStream);
                 }
@@ -173,6 +194,9 @@ public class JRDFoxDemoNew {
                     parameters.put("fact-domain", "all");
                     dataStoreConnection.exportData(outputStream , "application/n-triples", parameters);
                 }
+            }
+            catch(Exception e) {
+            	e.printStackTrace();
             }
         }
         System.out.println("This is the end of the example!");
