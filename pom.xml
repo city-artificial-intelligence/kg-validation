@@ -26,6 +26,11 @@
   
   <dependencies>  
   <dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-api</artifactId>
+    <version>5.11.4</version>
+</dependency>
+  <dependency>
     <groupId>net.sourceforge.owlapi</groupId>
     <artifactId>org.semanticweb.hermit</artifactId>
     <version>1.3.8.413</version>
@@ -56,6 +61,13 @@
     <scope>test</scope>
   </dependency>
   
+	<dependency>
+		<groupId>org.junit.jupiter</groupId>
+		<artifactId>junit-jupiter</artifactId>
+		<version>5.10.1</version>
+		<scope>test</scope>
+	</dependency>
+  
   <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-api</artifactId>
@@ -78,59 +90,58 @@
     <artifactId>json</artifactId>
     <version>20171018</version>
   </dependency>
-  
-  <!-- Removed from javaSE from java 11 -->
-  <!-- API, java.xml.bind module -->
+
+		<!-- Removed from javaSE from java 11 -->
+		<!-- API, java.xml.bind module -->
   <dependency>
     <groupId>jakarta.xml.bind</groupId>
     <artifactId>jakarta.xml.bind-api</artifactId>
     <version>2.3.2</version>
   </dependency>
 
-  <!-- Runtime, com.sun.xml.bind module -->
+		<!-- Runtime, com.sun.xml.bind module -->
   <dependency>
     <groupId>org.glassfish.jaxb</groupId>
     <artifactId>jaxb-runtime</artifactId>
     <version>2.3.2</version>
   </dependency>
 
-  
-  <!-- CONTEXT FOR SESSIONS https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api -->
+
+		<!-- CONTEXT FOR SESSIONS https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api -->
   <dependency>
     <groupId>javax.servlet</groupId>
     <artifactId>javax.servlet-api</artifactId>
     <version>4.0.0</version>
     <scope>provided</scope>
   </dependency>
-  
-  
-  
-  <!-- Local dependency to be added using maven:install -->  
-  
-  <!-- JRDFox 2019 -->
-  <!-- dependency>
+
+
+		<!-- Local dependency to be added using maven:install -->
+
+		<!-- JRDFox 2019 -->
+		<!-- dependency>
 	    <groupId>tech.oxfordsemantic</groupId>
 	    <artifactId>JRDFox</artifactId>
 	    <version>4.1.0</version>
   </dependency -->
-  
-  <!-- RDFox 2026-->
-  <dependency>
+
+		<!-- RDFox 2026-->
+		<!--  <dependency>
 			<groupId>uk.ox.ost</groupId>
 			<artifactId>rdfox</artifactId>
 			<version>7.7.0</version>
     		<scope>system</scope>
     		<systemPath>C:/Users/Ernes/RDFox_OST/RDFox-win64-x86_64-7.7/lib/JRDFox.jar</systemPath>    		
-  </dependency>
-  
-  <!-- JRDFox 2017 -->
-  <!--dependency>
+  </dependency>-->
+
+		<!-- JRDFox 2017 -->
+		<!--dependency>
     <groupId>uk.ox.jrdfox</groupId>
     <artifactId>jrdfox</artifactId>
     <version>1.2776.2017</version>
   </dependency-->
-  
-  <!-- JRDFox 2016 ->
+
+		<!-- JRDFox 2016 ->
   <dependency>
     <groupId>com.jrdfox.code</groupId>
     <artifactId>jrdfox</artifactId>
