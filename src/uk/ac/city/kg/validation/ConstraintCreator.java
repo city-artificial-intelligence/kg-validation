@@ -26,19 +26,10 @@ import org.semanticweb.owlapi.model.OWLAxiom;
 import org.semanticweb.owlapi.model.OWLAxiomVisitor;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLClassAssertionAxiom;
-import org.semanticweb.owlapi.model.OWLClassExpression;
-import org.semanticweb.owlapi.model.OWLClassExpressionVisitor;
-import org.semanticweb.owlapi.model.OWLDataAllValuesFrom;
-import org.semanticweb.owlapi.model.OWLDataExactCardinality;
-import org.semanticweb.owlapi.model.OWLDataHasValue;
-import org.semanticweb.owlapi.model.OWLDataMaxCardinality;
-import org.semanticweb.owlapi.model.OWLDataMinCardinality;
 import org.semanticweb.owlapi.model.OWLDataProperty;
 import org.semanticweb.owlapi.model.OWLDataPropertyAssertionAxiom;
 import org.semanticweb.owlapi.model.OWLDataPropertyDomainAxiom;
 import org.semanticweb.owlapi.model.OWLDataPropertyRangeAxiom;
-import org.semanticweb.owlapi.model.OWLDataSomeValuesFrom;
-import org.semanticweb.owlapi.model.OWLDatatype;
 import org.semanticweb.owlapi.model.OWLDatatypeDefinitionAxiom;
 import org.semanticweb.owlapi.model.OWLDeclarationAxiom;
 import org.semanticweb.owlapi.model.OWLDifferentIndividualsAxiom;
@@ -52,7 +43,6 @@ import org.semanticweb.owlapi.model.OWLEquivalentObjectPropertiesAxiom;
 import org.semanticweb.owlapi.model.OWLFunctionalDataPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLFunctionalObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLHasKeyAxiom;
-import org.semanticweb.owlapi.model.OWLIndividual;
 import org.semanticweb.owlapi.model.OWLInverseFunctionalObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLInverseObjectPropertiesAxiom;
 import org.semanticweb.owlapi.model.OWLIrreflexiveObjectPropertyAxiom;
@@ -60,21 +50,10 @@ import org.semanticweb.owlapi.model.OWLLiteral;
 import org.semanticweb.owlapi.model.OWLNamedIndividual;
 import org.semanticweb.owlapi.model.OWLNegativeDataPropertyAssertionAxiom;
 import org.semanticweb.owlapi.model.OWLNegativeObjectPropertyAssertionAxiom;
-import org.semanticweb.owlapi.model.OWLObjectAllValuesFrom;
-import org.semanticweb.owlapi.model.OWLObjectComplementOf;
-import org.semanticweb.owlapi.model.OWLObjectExactCardinality;
-import org.semanticweb.owlapi.model.OWLObjectHasSelf;
-import org.semanticweb.owlapi.model.OWLObjectHasValue;
-import org.semanticweb.owlapi.model.OWLObjectIntersectionOf;
-import org.semanticweb.owlapi.model.OWLObjectMaxCardinality;
-import org.semanticweb.owlapi.model.OWLObjectMinCardinality;
-import org.semanticweb.owlapi.model.OWLObjectOneOf;
 import org.semanticweb.owlapi.model.OWLObjectProperty;
 import org.semanticweb.owlapi.model.OWLObjectPropertyAssertionAxiom;
 import org.semanticweb.owlapi.model.OWLObjectPropertyDomainAxiom;
 import org.semanticweb.owlapi.model.OWLObjectPropertyRangeAxiom;
-import org.semanticweb.owlapi.model.OWLObjectSomeValuesFrom;
-import org.semanticweb.owlapi.model.OWLObjectUnionOf;
 import org.semanticweb.owlapi.model.OWLReflexiveObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLSameIndividualAxiom;
 import org.semanticweb.owlapi.model.OWLSubAnnotationPropertyOfAxiom;
@@ -91,17 +70,13 @@ import uk.ac.city.kg.validation.utils.Namespace;
 import uk.ac.city.kg.validation.utils.Utility;
 
 
-
-
-
 /**
  * This visitor will filter data constraints in the TBox and create datalog rules for them.
  * For class/role assertions it will also create corresponding facts 
  * @author ernesto
  *
  */
-public abstract class ConstraintCreator implements OWLAxiomVisitor {
-
+public abstract class ConstraintCreator{
 	
 	protected boolean isDataConstraint;
 	protected int numberOfDataConstraint=0;
@@ -118,7 +93,7 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	
 	
 	
-	protected ConstraintTypeVisitor visitor = new ConstraintTypeVisitor();
+	protected ConstraintClassExpressionVisitor visitor = new ConstraintClassExpressionVisitor();
 	protected DataRangeVisitor range_visitor = new DataRangeVisitor();
 	
 	
@@ -134,7 +109,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		ax_index=0;
 	}
 	
-	
 	public boolean isDataConstraint(){
 		return isDataConstraint;
 	}
@@ -143,25 +117,13 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		return numberOfDataConstraint;
 	}
 	
-	
-	
 	public Collection<DLClause> getDataConstraintsClauses(){
 		return data_constraints;
 	}
 	
-	
-
-	
 	public Map<String, OWLAxiom> getDataConstraintAxiomsMap(){
 		return AxiomMap;
 	}
-	
-	
-	
-	
-	
-	
-	
 	
 	protected Atom getBottomAtom(Variable x) {
 		return Atom.create(AtomicConcept.NOTHING, x);
@@ -170,8 +132,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	protected Atom getTopAtom(Variable x) {
 		return Atom.create(AtomicConcept.THING, x);
 	}
-	
-	
 	
 	protected Atom getRoleAtom(OWLObjectProperty oprop, Term x, Term y){
 		return getRoleAtom(oprop.toStringID(), x, y);
@@ -184,7 +144,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	protected Atom getSameAsAtom( Term x, Term y){
 		return getRoleAtom(Namespace.sameAS_iri, x, y);
 	}
-	
 	
 	protected Atom getNegatedRoleAtom(OWLObjectProperty oprop, Term x, Term y){
 		return getNegatedRoleAtom(oprop.toStringID(), x, y);
@@ -203,7 +162,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		//		AtomicRole.create(oprop_iri)
 		//		, x, y);
 	}
-	
 		
 	protected Atom getClassAtom(OWLClass c, Term x) {
 		return getClassAtom(c.toStringID(), x);
@@ -213,21 +171,18 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		return Atom.create(AtomicConcept.create(cls_iri), x);
 	}
 	
-	
 	//TODO Abstracts methods
 	protected abstract Atom getNegatedSameAsAtom(Term x, Term y);
-	
+//	
 	protected abstract Atom getDatatypeAtom(String datatype_iri, Term x);
-	
+//	
 	protected abstract Atom getDatatypeRangeConstraintAtom(String datatype_iri, Term x, List<String> constraints, boolean reverse_facet);
-	
+//	
 	protected abstract Atom getDatatypeDistinctValueAtom(String datatype_iri, Term x, String value);
-	
+//	
 	protected abstract Atom getNegatedDatatypeAtom(String filler_iri, Term y);
+	//END TO-DO Abstract methods
 
-
-	
-	
 	protected String getFacetSymbol(String facet_symbol, boolean reverse_facet){
 		
 		if (reverse_facet)
@@ -237,10 +192,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 		
 	}
-	
-	
-	
-	
 	
 	protected Atom getNegatedClassAtom(OWLClass c, Term x) {
 		return getNegatedClassAtom(c.toStringID(), x);
@@ -269,8 +220,7 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	private String getNewFreshPredicateURI(OWLObjectProperty p, OWLClass filler, int cardinality){
 		
 		return getNewFreshPredicateURI(p.toStringID(), filler.toStringID(), cardinality);
-		
-		
+			
 	}
 	
 	/**
@@ -282,10 +232,10 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 */
 	protected String getNewFreshPredicateURI(String p_iri, String filler_iri, int cardinality){
 		
-		String fresh_uri = Namespace.namespace_newatoms + "has_"+ cardinality + "_" + Utility.getEntityLabelFromURI(p_iri) + "_" + Utility.getEntityLabelFromURI(filler_iri);
+		String fresh_uri = Namespace.namespace_newatoms + "has_"+ cardinality + "_" + 
+				Utility.getEntityLabelFromURI(p_iri) + "_" + Utility.getEntityLabelFromURI(filler_iri);
 		
 		return fresh_uri;
-		
 		
 	}
 	
@@ -298,15 +248,13 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @return
 	 */
 	protected String getFreshPredicateForDataRangeConstraint(String p_iri, String filler_iri, List<String> range_values){
-		
-				
-		String fresh_uri = Namespace.namespace_newatoms + "has_"+ Utility.getEntityLabelFromURI(p_iri) + "_" + Utility.getEntityLabelFromURI(filler_iri) + getTextForm(range_values);
+			
+		String fresh_uri = Namespace.namespace_newatoms + "has_"+ Utility.getEntityLabelFromURI(p_iri) + "_" + 
+				Utility.getEntityLabelFromURI(filler_iri) + getTextForm(range_values);
 		
 		return fresh_uri;		
 		
 	}
-	
-	
 	
 	/**
 	 * For example has_R_nominal_ax1
@@ -320,10 +268,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 		return fresh_uri;		
 	}
-	
-	
-	
-	
 	
 	/**
 	 * Format: groups of  (i+0: symbol, i+1:text facet, i+2:value)
@@ -340,7 +284,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 		return text;
 	}
-	
 	
 	/**
 	 * for example: has_1_R
@@ -374,12 +317,14 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 				
 	}
 	
-	
-
-	
-	
-	
-	
+	/**
+	 * Create the Description Logic clause. NR stands for Number Restriction;
+	 * a Successor is, given the independent variable x, 
+	 * any y,z,w... variable in R(x,y) ^ R(x,z) ^R(x,w)....
+	 * @param prop_iri 	the IRI of R in R(x,y)
+	 * @param card	cardinality of the property R
+	 * @return DLClause "if body, then head"
+	 */
 	private DLClause getHasNRSuccessorsClause(String prop_iri, int card){
 		
 		Variable X = Variable.create("X");
@@ -417,7 +362,17 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 	}
 	
-	
+	/**
+	 * Create the Description Logic clause. Depending of whether the type is data or object, 
+	 * the body is composed calling a different method. NR stands for Number Restriction;
+	 * a Successor is, given the independent variable x, 
+	 * any y,z,w... variable in R(x,y) ^ R(x,z) ^R(x,w)....
+	 * @param prop_iri the IRI of R in R(x,y)
+	 * @param filler_iri the IRI of y, in R(x,y)
+	 * @param card	cardinality of the property R
+	 * @param datatypeProp true/false
+	 * @returnDLClause "if body, then head"
+	 */
 	protected DLClause getHasNRSuccessorsClause(String prop_iri, String filler_iri, int card, boolean datatypeProp){
 		
 		Variable X = Variable.create("X");
@@ -467,7 +422,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		return DLClause.create(headAtoms, bodyAtoms);
 		
 	}
-	
 	
 	/**
 	 * @param prop_iri
@@ -682,8 +636,7 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	}
 	
 	
-	
-	private void getClausesForFunctionality(String prop_iri, String ax_id){
+	public void getClausesForFunctionality(String prop_iri, String ax_id){
 		
 		int card = 2;			
 		
@@ -711,12 +664,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		*/
 		
 	}
-	
-	
-	
-		
-	
-	private void getClausesForMinCardinality(
+		//previously private
+	public void getClausesForMinCardinality(
 			String cls, String prop_iri, String filler_iri, int card, boolean datatypeProp, String ax_id){
 	
 		//RULE 1		
@@ -746,8 +695,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	}
 	
 	
-	
-	private void getClausesForMaxCardinality(
+	//previously private
+	public void getClausesForMaxCardinality(
 			String cls, String prop_iri, String filler_iri, int card, boolean datatypeProp, String ax_id){
 	
 		//RULE 1: note that we add card+1
@@ -775,8 +724,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		data_constraints.add(clause);
 	}
 	
-	
-	private void getClausesForObjectValueRestriction(
+	//previously private
+	public void getClausesForObjectValueRestriction(
 			String cls, String prop_iri, String indiv_iri, String ax_id){
 	
 		//Only one rule required
@@ -796,8 +745,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		data_constraints.add(clause);
 	}
 	
-	
-	private void getClausesForDataValueRestriction(
+	//previously private
+	public void getClausesForDataValueRestriction(
 			String cls, String prop_iri, String value, String datatype_iri, String ax_id){
 	
 		//Only one rule required
@@ -825,7 +774,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @param rangeValues
 	 * @param ax_id
 	 */
-	private void getClausesForOnlyObjectNominals(String cls, String prop_iri, List<String> rangeValues,
+	//previously private
+	public void getClausesForOnlyObjectNominals(String cls, String prop_iri, List<String> rangeValues,
 			String ax_id) {
 		
 		
@@ -869,12 +819,13 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @param rangeValues
 	 * @param ax_id
 	 */
-	private void getClausesForOnlyDataNominals(String cls, String prop_iri, String filler_iri,
+	//previously private
+	public void getClausesForOnlyDataNominals(String cls, String prop_iri, String filler_iri,
 			List<String> rangeValues, String ax_id) {
 		
 		
 		//RULE 0: range type as well. Otherwise wrong types will always be valid. (not necessary here)
-		//getClausesForOnlyDatatypeRestriction(cls, prop_iri, filler_iri, ax_id);
+		getClausesForOnlyDatatypeRestriction(cls, prop_iri, filler_iri, ax_id);
 				
 		
 				
@@ -933,7 +884,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @param rangeValues
 	 * @param ax_id
 	 */
-	private void getClausesForOnlyDatatypeFacet(String cls, String prop_iri, String filler_iri,
+	//previously private
+	public void getClausesForOnlyDatatypeFacet(String cls, String prop_iri, String filler_iri,
 			List<String> rangeValues, String ax_id) {
 		
 		
@@ -1014,7 +966,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @param rangeValues
 	 * @param ax_id
 	 */
-	private void getClausesForSomeObjectNominals(String cls, String prop_iri, List<String> rangeValues,
+	//previously private
+	public void getClausesForSomeObjectNominals(String cls, String prop_iri, List<String> rangeValues,
 			String ax_id) {
 		
 		
@@ -1046,10 +999,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 	}
 
-
-	
-
-
 	/**
 	 * @param sub_cls
 	 * @param propertyIRI
@@ -1057,7 +1006,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @param rangeValues
 	 * @param ax_id
 	 */
-	private void getClausesForSomeDataNominals(String cls, String prop_iri, String filler_iri,
+	//previously private
+	public void getClausesForSomeDataNominals(String cls, String prop_iri, String filler_iri,
 			List<String> rangeValues, String ax_id) {
 		
 		
@@ -1089,10 +1039,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 	}
 
-
-	
-
-
 	/**
 	 * @param sub_cls
 	 * @param propertyIRI
@@ -1101,7 +1047,8 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	 * @param datatypeProp
 	 * @param ax_id
 	 */
-	private void getClausesForSomeDatatypeFacet(String cls, String prop_iri, String filler_iri,
+	//previously private
+	public void getClausesForSomeDatatypeFacet(String cls, String prop_iri, String filler_iri,
 			List<String> rangeValues, String ax_id) {
 		// 
 		
@@ -1128,16 +1075,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 		
 	}
-
-	
-	
-	
-	
-	
-
-	
-	
-
 
 	protected DLClause getFactForClassAssertion(OWLClass cls, OWLNamedIndividual ind){
 		
@@ -1197,8 +1134,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 	}
 	
-	
-	
 	protected DLClause getFactForSameAs(OWLNamedIndividual ind_s, OWLNamedIndividual ind_t){
 		
 		Constant indivSourceConstant = Constant.create(ind_s.toStringID(), "http://www.w3.org/2001/XMLSchema#string");
@@ -1218,9 +1153,6 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		return DLClause.create(headAtoms, bodyAtoms);
 		
 	}
-	
-	
-	
 	
 	protected DLClause getFactForDataRoleAssertion(OWLDataProperty prop, OWLNamedIndividual ind_s, OWLLiteral literal){
 		
@@ -1245,251 +1177,7 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 	}
 	
-	
-	
-	
-	
-	@Override
-	public void visit(OWLFunctionalObjectPropertyAxiom ax) {
-				
-		isDataConstraint=false;
-		
-		
-		if (!ax.getProperty().isAnonymous()){
-			
-			isDataConstraint=true;
-			numberOfDataConstraint++;
-			String ax_id = "Ax"+ax_index++;
-			AxiomMap.put(ax_id, ax);
-						
-			getClausesForFunctionality(ax.getProperty().asOWLObjectProperty().toStringID(), ax_id);
-			
-		}
-		
-	}
-	
-	
-	
-	@Override
-	public void visit(OWLFunctionalDataPropertyAxiom ax) {
-		
-		isDataConstraint=false;		
-		
-		
-		if (!ax.getProperty().isAnonymous()){
-			
-			isDataConstraint=true;
-			numberOfDataConstraint++;
-			String ax_id = "Ax"+ax_index++;
-			AxiomMap.put(ax_id, ax);
-			
-			getClausesForFunctionality(ax.getProperty().asOWLDataProperty().toStringID(), ax_id);
-			
-		}			
-	}
-	
-	
-	@Override
-	public void visit(OWLSubClassOfAxiom ax) {
-		isDataConstraint=false;		
-		
-		if (!ax.getSubClass().isAnonymous() && ax.getSuperClass().isAnonymous()){
-			String sub_cls = ax.getSubClass().asOWLClass().toStringID();			
-			ax.getSuperClass().accept(visitor);			
-			
-			//System.out.println(ax);
-			if (isDataConstraint){
-				numberOfDataConstraint++;
-				String ax_id = "Ax"+ax_index++;
-				AxiomMap.put(ax_id, ax);
-				
-				switch (visitor.getConstraintType()) {
-	            	case MIN:
-	            		getClausesForMinCardinality(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(),
-	            				visitor.getCardinality(),
-	            				visitor.isDatatypeProp(),
-	            				ax_id);
-	            		break;
-	            		
-	            	case MAX:
-	            		getClausesForMaxCardinality(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(),
-	            				visitor.getCardinality(),
-	            				visitor.isDatatypeProp(),
-	            				ax_id);
-	            		break;
-	            		
-	            	case EXACT: //we add both restrictions
-	            		getClausesForMinCardinality(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(),
-	            				visitor.getCardinality(),
-	            				visitor.isDatatypeProp(),
-	            				ax_id);
-	            		getClausesForMaxCardinality(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(),
-	            				visitor.getCardinality(),
-	            				visitor.isDatatypeProp(),
-	            				ax_id);
-	            		break;
-	            		
-	            	case DATAVALUE:
-	            		getClausesForDataValueRestriction(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getValue(),
-	            				visitor.getDatatypeIRI(),
-	            				ax_id);
-	            		break;
-	            		
-	            	case OBJECTVALUE:
-	            		getClausesForObjectValueRestriction(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(),
-	            				ax_id);
-	            		break;
-	            	
-	            		
-	            	case SOME_DATATYPE_FACET:
-	            		
-	            		getClausesForSomeDatatypeFacet(
-	            				sub_cls,
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(), //datatype
-	            				visitor.getRangeValues(),	            				
-	            				ax_id);
-	            		
-	            		break;
-	            		
-	            	case SOME_DATA_NOMINALS:
-	            		            		
-	            		getClausesForSomeDataNominals(
-	            				sub_cls,
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(), //datatype
-	            				visitor.getRangeValues(),	            			
-	            				ax_id);	            	
-	            		
-	            		break;
-	            		
-	            	case SOME_OBJECT_NOMINALS:
-	            		
-            			getClausesForSomeObjectNominals(
-            				sub_cls,
-            				visitor.getPropertyIRI(),            				
-            				visitor.getRangeValues(),
-            				ax_id);
-            	
-            		
-            			break;
-            			
-	            	case ONLY_DATA_REST:
-	            		getClausesForOnlyDatatypeRestriction(
-	            				sub_cls, 
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(),	//datatype			
-	            				ax_id);
-	            		break;
-	            		
-	            	case ONLY_DATATYPE_FACET:
-	            		
-	            		getClausesForOnlyDatatypeFacet(
-	            				sub_cls,
-	            				visitor.getPropertyIRI(),
-	            				visitor.getFillerIRI(), //datatype
-	            				visitor.getRangeValues(),	            				
-	            				ax_id);
-	            		
-	            		break;
-	            		
-	            	case ONLY_DATA_NOMINALS:
-	            		
-            			getClausesForOnlyDataNominals(
-            				sub_cls,
-            				visitor.getPropertyIRI(),
-            				visitor.getFillerIRI(), //datatype
-            				visitor.getRangeValues(),	            			
-            				ax_id);	            	
-            		
-            			break;
-            		
-	            	case ONLY_OBJECT_NOMINALS:
-            		
-	        			getClausesForOnlyObjectNominals(
-	        				sub_cls,
-	        				visitor.getPropertyIRI(),            				
-	        				visitor.getRangeValues(),
-	        				ax_id);
-	        	
-	        		
-	        			break;
-	            		
-	            	
-				}			
-			}
-			
-		}				
-	}
-	
-	
 
-
-	@Override
-	public void visit(OWLEquivalentClassesAxiom ax) {
-		isDataConstraint=false;
-		//TODO Split equivalences?
-		//TODO Better to split/normalise them outside the checker? Also intersection on the right and union on the left
-		//Currently we do not consider them in SOMM
-		
-	}
-	
-	
-	
-	@Override
-	public void visit(OWLObjectPropertyAssertionAxiom ax) {
-		
-		isDataConstraint=false;
-		
-	}
-	
-	
-	@Override
-	public void visit(OWLDataPropertyAssertionAxiom ax) {
-		isDataConstraint=false;
-		
-		
-	}
-	
-	
-	@Override
-	public void visit(OWLClassAssertionAxiom ax) {
-		isDataConstraint=false;
-		
-		
-	}
-	
-	@Override
-	public void visit(OWLSameIndividualAxiom ax) {
-		isDataConstraint=false;
-			
-		
-	}
-
-	
-	
-
-
-	
-	
 	public enum CONSTRAINT_TYPE {		
 		//Extend with Nominals: dataoneof and objectoneof
 		//Also with datatype restrictions
@@ -1499,694 +1187,7 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 	    SOME_DATATYPE_FACET, SOME_DATA_NOMINALS, SOME_OBJECT_NOMINALS, ONLY_DATATYPE_FACET, ONLY_DATA_NOMINALS, ONLY_OBJECT_NOMINALS
 	}
 	
-	
-	protected class ConstraintTypeVisitor implements OWLClassExpressionVisitor {
-		
-		
-		private String filler_iri;
-		private String prop_iri;		
-		private int card;		
-		private CONSTRAINT_TYPE type;
-		private boolean datatypeProp;
-		//List of literals, list of individuals (IRIS) or min/max constraints
-		private List<String> range_values = new ArrayList<String>();
-				
-		private String value;
-		private String datatype_iri;
-		
-		public String getPropertyIRI(){
-			return prop_iri;
-		}
-		
-		public String getFillerIRI(){
-			return filler_iri;
-		}
-		
-		public int getCardinality(){
-			return card;
-		}
-		
-		public CONSTRAINT_TYPE getConstraintType(){
-			return type;
-		}
-		
-		public String getValue(){
-			return value;
-		}
-		
-		public List<String> getRangeValues(){
-			return range_values;
-		}
-		
-		public String getDatatypeIRI(){
-			return datatype_iri;
-		}
-		
-		public boolean isDatatypeProp(){
-			return datatypeProp;
-		}
-		
-	
-		
-		@Override
-		public void visit(OWLDataSomeValuesFrom cls_exp) {
-			
-			isDataConstraint=false;		
-			
-			if (!cls_exp.getProperty().isAnonymous()){
-				
-				prop_iri = cls_exp.getProperty().asOWLDataProperty().toStringID();				
-				datatypeProp=true;
-				card = 1;
-				
-				if (cls_exp.getFiller().isDatatype()){				
-					
-					isDataConstraint=true;
-										
-					filler_iri = cls_exp.getFiller().asOWLDatatype().toStringID();					
-					type = CONSTRAINT_TYPE.MIN;
-					
-				}
-				else {
-					cls_exp.getFiller().accept(range_visitor);
-					if (range_visitor.isDatatypeRestrictionRange()){						
-					
-						isDataConstraint=true;
-						
-						filler_iri = range_visitor.getDatatypeString();						
-						range_values = range_visitor.getRangeValues();
-						
-						type = CONSTRAINT_TYPE.SOME_DATATYPE_FACET;
-						
-						
-					}
-					else if (range_visitor.isEnumerationRange()){
-						isDataConstraint=true;
-						
-						filler_iri = range_visitor.getDatatypeString();
-						//System.out.println(filler_iri);
-						range_values = range_visitor.getRangeValues();
-						
-						type = CONSTRAINT_TYPE.SOME_DATA_NOMINALS;
-						
-					}
-					
-					
-				}
-				
-			}
-			
-			
-		}
-	
-		@Override
-		public void visit(OWLDataAllValuesFrom cls_exp) {
-			
-			isDataConstraint=false;
-			
-			//We only take into account the cases restricting the range with list of values or a datatype range
-			//Since they are not included in RL and they represent a typical and useful constraint
-			
-			
-			if (!cls_exp.getProperty().isAnonymous()){
-			
-				prop_iri = cls_exp.getProperty().asOWLDataProperty().toStringID();				
-				datatypeProp=true;
-				
-				
-				//Useful to control the validation of data
-				if (cls_exp.getFiller().isDatatype()){				
-					
-					isDataConstraint=true;
-										
-					filler_iri = cls_exp.getFiller().asOWLDatatype().toStringID();					
-					type = CONSTRAINT_TYPE.ONLY_DATA_REST;
-					
-				}
-				else{
-					cls_exp.getFiller().accept(range_visitor);
-					if (range_visitor.isDatatypeRestrictionRange()){						
-					
-						isDataConstraint=true;
-						
-						filler_iri = range_visitor.getDatatypeString();						
-						range_values = range_visitor.getRangeValues();
-						
-						type = CONSTRAINT_TYPE.ONLY_DATATYPE_FACET;
-						
-						
-					}
-					else if (range_visitor.isEnumerationRange()){
-						
-						isDataConstraint=true;
-						
-						filler_iri = range_visitor.getDatatypeString();
-						range_values = range_visitor.getRangeValues();
-						
-						type = CONSTRAINT_TYPE.ONLY_DATA_NOMINALS;
-						
-					}
-				}
-			}				
-			
-		}
-	
-		@Override
-		public void visit(OWLDataHasValue cls_exp) {
-			
-			isDataConstraint=false;
-					
-			if (!cls_exp.getProperty().isAnonymous()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLDataProperty().toStringID();
-				value = cls_exp.getFiller().getLiteral(); //.getValue().getLiteral();
-				datatype_iri = cls_exp.getFiller().getDatatype().toStringID();//.getValue().getDatatype().toStringID();
-				type = CONSTRAINT_TYPE.DATAVALUE;
-				datatypeProp=true;
-				
-			}
-			
-					
-		}
-	
-		@Override
-		public void visit(OWLDataMinCardinality cls_exp) {
-			
-			isDataConstraint=false;
-			
-			
-			if (!cls_exp.getProperty().isAnonymous() && cls_exp.getFiller().isDatatype()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLDataProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLDatatype().toStringID();
-				card = cls_exp.getCardinality();
-				type = CONSTRAINT_TYPE.MIN;
-				datatypeProp=true;
-				
-			}
-			
-			
-		}
-	
-		@Override
-		public void visit(OWLDataExactCardinality cls_exp) {
-			
-			isDataConstraint=false;
-					
-			if (!cls_exp.getProperty().isAnonymous() && cls_exp.getFiller().isDatatype()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLDataProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLDatatype().toStringID();
-				card = cls_exp.getCardinality();
-				type = CONSTRAINT_TYPE.EXACT;
-				datatypeProp=true;
-			}
-			
-		}
-	
-		@Override
-		public void visit(OWLDataMaxCardinality cls_exp) {
-			
-			isDataConstraint=false;
-			
-			if (!cls_exp.getProperty().isAnonymous() && cls_exp.getFiller().isDatatype()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLDataProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLDatatype().toStringID();
-				card = cls_exp.getCardinality();
-				type = CONSTRAINT_TYPE.MAX;
-				datatypeProp=true;
-				
-			}
-			
-			
-		}
-		
-		
-		protected boolean containsListOfNominals(OWLClassExpression cls_exp){
-			
-			range_values.clear();
-			
-			if (!(cls_exp instanceof OWLObjectOneOf))
-				return false;
-														
-			OWLObjectOneOf nominals = (OWLObjectOneOf)cls_exp;
-				
-			for (OWLIndividual indiv : nominals.getIndividuals()){
-					
-				if (indiv.isNamed())
-					range_values.add(indiv.asOWLNamedIndividual().toStringID());
-					
-			}
-			
-			return range_values.size()>0; 
-			
-			
-		}
-		
-		
-		
-		
-		@Override
-		public void visit(OWLObjectSomeValuesFrom cls_exp) {
-			
-			isDataConstraint=false;
-			
-			
-			if (!cls_exp.getProperty().isAnonymous()){
-				
-				prop_iri = cls_exp.getProperty().asOWLObjectProperty().toStringID();
-				datatypeProp=false;
-				card = 1;
-				
-				if (!cls_exp.getFiller().isAnonymous()){
-			
-					isDataConstraint=true;					
-					
-					filler_iri = cls_exp.getFiller().asOWLClass().toStringID();
-					
-					type = CONSTRAINT_TYPE.MIN;
-					
-				}
-				else if (containsListOfNominals(cls_exp.getFiller())){										
-					
-					isDataConstraint=true;
-					
-					//range_values filled inside the method
-					
-					//No filler_iri required
-															
-					type = CONSTRAINT_TYPE.SOME_OBJECT_NOMINALS;
-					
-				}
-			}		
-			
-			
-			
-		}
-	
-		@Override
-		public void visit(OWLObjectAllValuesFrom cls_exp) {
-			
-			isDataConstraint=false;
-			
-			//We only take into account the cases restricting the range with list of values or a datatype range
-			//Since they are not included in RL and they represent a typical and useful constraint
-		
-			
-			if (!cls_exp.getProperty().isAnonymous()){
-				
-				prop_iri = cls_exp.getProperty().asOWLObjectProperty().toStringID();
-				datatypeProp=false;
-						
-				if (containsListOfNominals(cls_exp.getFiller())){										
-				
-					isDataConstraint=true;
-					
-					//range_values filled inside the method
-					
-					//No filler_iri required
-															
-					type = CONSTRAINT_TYPE.ONLY_OBJECT_NOMINALS;
-				}	
-			}
-			
-			
-			
-					
-		}
-	
-		@Override
-		public void visit(OWLObjectHasValue cls_exp) {
-			
-			isDataConstraint=false;
-					
-			if (!cls_exp.getProperty().isAnonymous() && cls_exp.getFiller().isNamed()){ //also accessed as getFiller?
-						
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLObjectProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLNamedIndividual().toStringID();
-				type = CONSTRAINT_TYPE.OBJECTVALUE;
-				datatypeProp=false;
-				
-			}
-			
-			
-			
-		}
-	
-		@Override
-		public void visit(OWLObjectMinCardinality cls_exp) {
-			
-			isDataConstraint=false;
-			
-			
-			if (!cls_exp.getProperty().isAnonymous() && !cls_exp.getFiller().isAnonymous()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLObjectProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLClass().toStringID();
-				card = cls_exp.getCardinality();
-				type = CONSTRAINT_TYPE.MIN;
-				datatypeProp=false;
-				
-			}
-			
-		}
-	
-		@Override
-		public void visit(OWLObjectExactCardinality cls_exp) {
-			
-			isDataConstraint=false;
-			
-			if (!cls_exp.getProperty().isAnonymous() && !cls_exp.getFiller().isAnonymous()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLObjectProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLClass().toStringID();
-				card = cls_exp.getCardinality();
-				type = CONSTRAINT_TYPE.EXACT;
-				datatypeProp=false;
-				
-			}
-			
-		}
-	
-		@Override
-		public void visit(OWLObjectMaxCardinality cls_exp) {
-			
-			isDataConstraint=false;
-			
-			if (!cls_exp.getProperty().isAnonymous() && !cls_exp.getFiller().isAnonymous()){
-				
-				isDataConstraint=true;
-				
-				prop_iri = cls_exp.getProperty().asOWLObjectProperty().toStringID();
-				filler_iri = cls_exp.getFiller().asOWLClass().toStringID();
-				card = cls_exp.getCardinality();
-				type = CONSTRAINT_TYPE.MAX;
-				datatypeProp=false;
-				
-			}
-			
-		}
-	
-		
-		
-		
-		
-		@Override
-		public void visit(OWLObjectHasSelf cls_exp) {		
-			
-			isDataConstraint=false;
-			
-			
-		}
-		
-		
-		
-		
-		@Override
-		public void visit(OWLClass cls_exp) {	
-			isDataConstraint=false;
-		}
-	
-		@Override
-		public void visit(OWLObjectIntersectionOf cls_exp) {
-			isDataConstraint=false;
-			
-		}
-	
-		@Override
-		public void visit(OWLObjectUnionOf cls_exp) {
-			isDataConstraint=false;
-			
-		}
-	
-		@Override
-		public void visit(OWLObjectComplementOf cls_exp) {
-			isDataConstraint=false;
-			
-		}
-	
-	
-	
-		@Override
-		public void visit(OWLObjectOneOf cls_exp) {
-			isDataConstraint=false;
-			
-		}
-	}
-	//end visitor class expression: cardinalities/range visitor
-	
-
-
-
-	
-	
-	
-	//OTHER AXIOMS
-	
-
-	@Override
-	public void visit(OWLAnnotationAssertionAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLSubAnnotationPropertyOfAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLAnnotationPropertyDomainAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLAnnotationPropertyRangeAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDeclarationAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	
-
-
-	@Override
-	public void visit(OWLNegativeObjectPropertyAssertionAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLAsymmetricObjectPropertyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLReflexiveObjectPropertyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDisjointClassesAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDataPropertyDomainAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLObjectPropertyDomainAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLEquivalentObjectPropertiesAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLNegativeDataPropertyAssertionAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDifferentIndividualsAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDisjointDataPropertiesAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDisjointObjectPropertiesAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLObjectPropertyRangeAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-
-	@Override
-	public void visit(OWLSubObjectPropertyOfAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDisjointUnionAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLSymmetricObjectPropertyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDataPropertyRangeAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-
-
-
-	@Override
-	public void visit(OWLEquivalentDataPropertiesAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-
-
-	@Override
-	public void visit(OWLTransitiveObjectPropertyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLIrreflexiveObjectPropertyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLSubDataPropertyOfAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLInverseFunctionalObjectPropertyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	
-
-
-	@Override
-	public void visit(OWLSubPropertyChainOfAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLInverseObjectPropertiesAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLHasKeyAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(OWLDatatypeDefinitionAxiom arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-	@Override
-	public void visit(SWRLRule arg0) {
-		isDataConstraint=false;
-		
-	}
-
-
-
 }
+
+
+	

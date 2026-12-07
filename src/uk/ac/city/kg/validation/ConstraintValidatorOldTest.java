@@ -25,7 +25,7 @@ import uk.ac.city.kg.validation.utils.Utility;
  * Created on 11 Jan 2017
  *
  */
-public class ConstraintValidatorManager {
+public class ConstraintValidatorOldTest {
 
 	
 	

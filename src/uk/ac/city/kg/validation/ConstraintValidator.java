@@ -36,7 +36,8 @@ public abstract class ConstraintValidator {
 	protected long number_invalid_individuals;	
 	protected double validation_time;
 	
-	protected ConstraintCreator constraint_creator;
+	//protected ConstraintCreator constraint_creator;
+	protected ConstraintAxiomVisitor constraint_creator;
 	
 	//No constraints Tbox axioms
 	protected OWLOntology tbox_ontology;

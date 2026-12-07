@@ -1,3 +1,7 @@
+
+/*
+ * Author:ernesto (2026)
+ */
 package uk.ac.city.kg.validation;
 
 
@@ -16,6 +20,7 @@ import uk.ac.city.kg.validation.utils.Utility;
  * Test class to see the generated datalog clauses for the selected constraints
  */
 public class TestConstraintValidator extends ConstraintValidator{
+	protected ConstraintCreatorForRDFox constraint_creator;
 
 	public TestConstraintValidator(OWLOntology ontology) throws OWLOntologyCreationException {		
 		// TODO Auto-generated constructor stub
@@ -54,10 +59,11 @@ public class TestConstraintValidator extends ConstraintValidator{
     	 System.out.println(userDirectory);
     	
     	OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(userDirectory + "/data/projection/testVQS02_top-bottom-propagation.owl"));
-    	
+    	System.out.println("I'm here");
     	TestConstraintValidator validator_test = new TestConstraintValidator(onto);
-    	
+    	System.out.println("I am past the test function");
     	validator_test.performDataConstraintValidation();
+    	System.out.println("I am fully validated");
     	
     }
 
