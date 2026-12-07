@@ -1,471 +1,253 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<rdf:RDF
-  xmlns = "http://swat.cse.lehigh.edu/onto/univ-bench.owl#"
-  xml:base = "http://swat.cse.lehigh.edu/onto/univ-bench.owl"
-  xmlns:rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" 
-  xmlns:owl="http://www.w3.org/2002/07/owl#"
->
-
-<owl:Ontology rdf:about="">
-  <rdfs:comment>An university ontology for benchmark tests</rdfs:comment>
-  <rdfs:label>Univ-bench Ontology</rdfs:label>
-  <owl:versionInfo>univ-bench-ontology-owl, ver April 1, 2004</owl:versionInfo>
-</owl:Ontology>
-
-<owl:Class rdf:ID="AdministrativeStaff">
-  <rdfs:label>administrative staff worker</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Employee" />
-</owl:Class>
-
-<owl:Class rdf:ID="Article">
-  <rdfs:label>article</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Publication" />
-</owl:Class>
-
-<owl:Class rdf:ID="AssistantProfessor">
-  <rdfs:label>assistant professor</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Professor" />
-</owl:Class>
-
-<owl:Class rdf:ID="AssociateProfessor">
-  <rdfs:label>associate professor</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Professor" />
-</owl:Class>
-
-<owl:Class rdf:ID="Book">
-  <rdfs:label>book</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Publication" />
-</owl:Class>
-
-<owl:Class rdf:ID="Chair">
-  <rdfs:label>chair</rdfs:label>
-  <owl:intersectionOf rdf:parseType="Collection">
-  <owl:Class rdf:about="#Person" /> 
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#headOf" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#Department" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </owl:intersectionOf>
-  <rdfs:subClassOf rdf:resource="#Professor" />
-</owl:Class>
-
-<owl:Class rdf:ID="ClericalStaff">
-  <rdfs:label>clerical staff worker</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#AdministrativeStaff" />
-</owl:Class>
-
-<owl:Class rdf:ID="College">
-  <rdfs:label>school</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Organization" />
-</owl:Class>
-
-<owl:Class rdf:ID="ConferencePaper">
-  <rdfs:label>conference paper</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Article" />
-</owl:Class>
-
-<owl:Class rdf:ID="Course">
-  <rdfs:label>teaching course</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Work" />
-</owl:Class>
-
-<owl:Class rdf:ID="Dean">
-  <rdfs:label>dean</rdfs:label>
-  <owl:intersectionOf rdf:parseType="Collection">
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#headOf" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#College" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </owl:intersectionOf>
-  <rdfs:subClassOf rdf:resource="#Professor" />
-</owl:Class>
-
-<owl:Class rdf:ID="Department">
-  <rdfs:label>university department</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Organization" />
-</owl:Class>
-
-<owl:Class rdf:ID="Director">
-  <rdfs:label>director</rdfs:label>
-  <owl:intersectionOf rdf:parseType="Collection">
-  <owl:Class rdf:about="#Person" /> 
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#headOf" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#Program" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </owl:intersectionOf>
-</owl:Class>
-
-<owl:Class rdf:ID="Employee">
-  <rdfs:label>Employee</rdfs:label>
-  <owl:intersectionOf rdf:parseType="Collection">
-  <owl:Class rdf:about="#Person" /> 
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#worksFor" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#Organization" />
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </owl:intersectionOf>
-</owl:Class>
-
-<owl:Class rdf:ID="Faculty">
-  <rdfs:label>faculty member</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Employee" />
-</owl:Class>
-
-<owl:Class rdf:ID="FullProfessor">
-  <rdfs:label>full professor</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Professor" />
-</owl:Class>
-
-<owl:Class rdf:ID="GraduateCourse">
-  <rdfs:label>Graduate Level Courses</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Course" />
-</owl:Class>
-
-<owl:Class rdf:ID="GraduateStudent">
-  <rdfs:label>graduate student</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Person" /> 
-  <rdfs:subClassOf>
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#takesCourse" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#GraduateCourse" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </rdfs:subClassOf>
-</owl:Class>
-
-<owl:Class rdf:ID="Institute">
-  <rdfs:label>institute</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Organization" />
-</owl:Class>
-
-<owl:Class rdf:ID="JournalArticle">
-  <rdfs:label>journal article</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Article" />
-</owl:Class>
-
-<owl:Class rdf:ID="Lecturer">
-  <rdfs:label>lecturer</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Faculty" />
-</owl:Class>
-
-<owl:Class rdf:ID="Manual">
-  <rdfs:label>manual</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Publication" />
-</owl:Class>
-
-<owl:Class rdf:ID="Organization">
-  <rdfs:label>organization</rdfs:label>
-</owl:Class>
-
-<owl:Class rdf:ID="Person">
-  <rdfs:label>person</rdfs:label>
-</owl:Class>
-
-<owl:Class rdf:ID="PostDoc">
-  <rdfs:label>post doctorate</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Faculty" />
-</owl:Class>
-
-<owl:Class rdf:ID="Professor">
-  <rdfs:label>professor</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Faculty" />
-</owl:Class>
-
-<owl:Class rdf:ID="Program">
-  <rdfs:label>program</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Organization" />
-</owl:Class>
-
-<owl:Class rdf:ID="Publication">
-  <rdfs:label>publication</rdfs:label>
-</owl:Class>
-
-<owl:Class rdf:ID="Research">
-  <rdfs:label>research work</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Work" />
-</owl:Class>
-
-<owl:Class rdf:ID="ResearchAssistant">
-  <rdfs:label>university research assistant</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Person" /> 
-  <rdfs:subClassOf>
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#worksFor" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#ResearchGroup" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </rdfs:subClassOf>
-</owl:Class>
-
-<owl:Class rdf:ID="ResearchGroup">
-  <rdfs:label>research group</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Organization" />
-</owl:Class>
-
-<owl:Class rdf:ID="Schedule">
-  <rdfs:label>schedule</rdfs:label>
-</owl:Class>
-
-<owl:Class rdf:ID="Software">
-  <rdfs:label>software program</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Publication" />
-</owl:Class>
-
-<owl:Class rdf:ID="Specification">
-  <rdfs:label>published specification</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Publication" />
-</owl:Class>
-
-<owl:Class rdf:ID="Student">
-  <rdfs:label>student</rdfs:label>
-  <owl:intersectionOf rdf:parseType="Collection">
-  <owl:Class rdf:about="#Person" /> 
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#takesCourse" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#Course" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </owl:intersectionOf>
-</owl:Class>
-
-<owl:Class rdf:ID="SystemsStaff">
-  <rdfs:label>systems staff worker</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#AdministrativeStaff" />
-</owl:Class>
-
-<owl:Class rdf:ID="TeachingAssistant">
-  <rdfs:label>university teaching assistant</rdfs:label>
-  <owl:intersectionOf rdf:parseType="Collection">
-  <owl:Class rdf:about="#Person" /> 
-  <owl:Restriction>
-  <owl:onProperty rdf:resource="#teachingAssistantOf" /> 
-  <owl:someValuesFrom>
-  <owl:Class rdf:about="#Course" /> 
-  </owl:someValuesFrom>
-  </owl:Restriction>
-  </owl:intersectionOf>
-</owl:Class>
-
-<owl:Class rdf:ID="TechnicalReport">
-  <rdfs:label>technical report</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Article" />
-</owl:Class>
-
-<owl:Class rdf:ID="UndergraduateStudent">
-  <rdfs:label>undergraduate student</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Student" />
-</owl:Class>
-
-<owl:Class rdf:ID="University">
-  <rdfs:label>university</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Organization" />
-</owl:Class>
-
-<owl:Class rdf:ID="UnofficialPublication">
-  <rdfs:label>unnoficial publication</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Publication" />
-</owl:Class>
-
-<owl:Class rdf:ID="VisitingProfessor">
-  <rdfs:label>visiting professor</rdfs:label>
-  <rdfs:subClassOf rdf:resource="#Professor" />
-</owl:Class>
-
-<owl:Class rdf:ID="Work">
-  <rdfs:label>Work</rdfs:label>
-</owl:Class>
-
-<owl:ObjectProperty rdf:ID="advisor">
-  <rdfs:label>is being advised by</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-  <rdfs:range rdf:resource="#Professor" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="affiliatedOrganizationOf">
-  <rdfs:label>is affiliated with</rdfs:label>
-  <rdfs:domain rdf:resource="#Organization" />
-  <rdfs:range rdf:resource="#Organization" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="affiliateOf">
-  <rdfs:label>is affiliated with</rdfs:label>
-  <rdfs:domain rdf:resource="#Organization" />
-  <rdfs:range rdf:resource="#Person" />
-</owl:ObjectProperty>
-
-<owl:DatatypeProperty rdf:ID="age">
-  <rdfs:label>is age</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-</owl:DatatypeProperty>
-
-<owl:ObjectProperty rdf:ID="degreeFrom">
-  <rdfs:label>has a degree from</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-  <rdfs:range rdf:resource="#University" />
-  <owl:inverseOf rdf:resource="#hasAlumnus"/>
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="doctoralDegreeFrom">
-  <rdfs:label>has a doctoral degree from</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-  <rdfs:range rdf:resource="#University" />
-  <rdfs:subPropertyOf rdf:resource="#degreeFrom" />
-</owl:ObjectProperty>
-
-<owl:DatatypeProperty rdf:ID="emailAddress">
-  <rdfs:label>can be reached at</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-</owl:DatatypeProperty>
-
-<owl:ObjectProperty rdf:ID="hasAlumnus">
-  <rdfs:label>has as an alumnus</rdfs:label>
-  <rdfs:domain rdf:resource="#University" />
-  <rdfs:range rdf:resource="#Person" />
-  <owl:inverseOf rdf:resource="#degreeFrom"/>
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="headOf">
-  <rdfs:label>is the head of</rdfs:label>
-  <rdfs:subPropertyOf rdf:resource="#worksFor"/>
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="listedCourse">
-  <rdfs:label>lists as a course</rdfs:label>
-  <rdfs:domain rdf:resource="#Schedule" />
-  <rdfs:range rdf:resource="#Course" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="mastersDegreeFrom">
-  <rdfs:label>has a masters degree from</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-  <rdfs:range rdf:resource="#University" />
-  <rdfs:subPropertyOf rdf:resource="#degreeFrom"/>
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="member">
-  <rdfs:label>has as a member</rdfs:label>
-  <rdfs:domain rdf:resource="#Organization" />
-  <rdfs:range rdf:resource="#Person" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="memberOf">
-<rdfs:label>member of</rdfs:label>
-<owl:inverseOf rdf:resource="#member" />
-</owl:ObjectProperty>
-
-<owl:DatatypeProperty rdf:ID="name">
-<rdfs:label>name</rdfs:label>
-</owl:DatatypeProperty>
-
-<owl:DatatypeProperty rdf:ID="officeNumber">
-  <rdfs:label>office room No.</rdfs:label>
-</owl:DatatypeProperty>
-
-<owl:ObjectProperty rdf:ID="orgPublication">
-  <rdfs:label>publishes</rdfs:label>
-  <rdfs:domain rdf:resource="#Organization" />
-  <rdfs:range rdf:resource="#Publication" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="publicationAuthor">
-  <rdfs:label>was written by</rdfs:label>
-  <rdfs:domain rdf:resource="#Publication" />
-  <rdfs:range rdf:resource="#Person" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="publicationDate">
-  <rdfs:label>was written on</rdfs:label>
-  <rdfs:domain rdf:resource="#Publication" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="publicationResearch">
-  <rdfs:label>is about</rdfs:label>
-  <rdfs:domain rdf:resource="#Publication" />
-  <rdfs:range rdf:resource="#Research" />
-</owl:ObjectProperty>
-
-<owl:DatatypeProperty rdf:ID="researchInterest">
-  <rdfs:label>is researching</rdfs:label>
-</owl:DatatypeProperty>
-
-<owl:ObjectProperty rdf:ID="researchProject">
-  <rdfs:label>has as a research project</rdfs:label>
-  <rdfs:domain rdf:resource="#ResearchGroup" />
-  <rdfs:range rdf:resource="#Research" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="softwareDocumentation">
-  <rdfs:label>is documented in</rdfs:label>
-  <rdfs:domain rdf:resource="#Software" />
-  <rdfs:range rdf:resource="#Publication" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="softwareVersion">
-  <rdfs:label>is version</rdfs:label>
-  <rdfs:domain rdf:resource="#Software" />
-</owl:ObjectProperty>
-
-<owl:TransitiveProperty rdf:ID="subOrganizationOf">
-  <rdfs:label>is part of</rdfs:label>
-  <rdfs:domain rdf:resource="#Organization" />
-  <rdfs:range rdf:resource="#Organization" />
-</owl:TransitiveProperty>
-
-<owl:ObjectProperty rdf:ID="takesCourse">
-  <rdfs:label>is taking</rdfs:label>
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="teacherOf">
-  <rdfs:label>teaches</rdfs:label>
-  <rdfs:domain rdf:resource="#Faculty" />
-  <rdfs:range rdf:resource="#Course" />
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="teachingAssistantOf">
-  <rdfs:label>is a teaching assistant for</rdfs:label>
-  <rdfs:domain rdf:resource="#TeachingAssistant" />
-  <rdfs:range rdf:resource="#Course" />
-</owl:ObjectProperty>
-
-<owl:DatatypeProperty rdf:ID="telephone">
-  <rdfs:label>telephone number</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-</owl:DatatypeProperty>
-
-<owl:ObjectProperty rdf:ID="tenured">
-  <rdfs:label>is tenured:</rdfs:label>
-  <rdfs:domain rdf:resource="#Professor" />
-</owl:ObjectProperty>
-
-<owl:DatatypeProperty rdf:ID="title">
-  <rdfs:label>title</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-</owl:DatatypeProperty>
-
-<owl:ObjectProperty rdf:ID="undergraduateDegreeFrom">
-  <rdfs:label>has an undergraduate degree from</rdfs:label>
-  <rdfs:domain rdf:resource="#Person" />
-  <rdfs:range rdf:resource="#University" />
-  <rdfs:subPropertyOf rdf:resource="#degreeFrom"/>
-</owl:ObjectProperty>
-
-<owl:ObjectProperty rdf:ID="worksFor">
-  <rdfs:label>Works For</rdfs:label>
-  <rdfs:subPropertyOf rdf:resource="#memberOf" />
-</owl:ObjectProperty>
-
-</rdf:RDF>
-
+Prefix(:=<http://swat.cse.lehigh.edu/onto/univ-bench.owl#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+
+Ontology(<http://swat.cse.lehigh.edu/onto/univ-bench.owl>
+Annotation(owl:versionInfo "univ-bench-ontology-owl, ver April 1, 2004")
+Annotation(rdfs:label "Univ-bench Ontology")
+Annotation(rdfs:comment "An university ontology for benchmark tests")
+
+Declaration(Class(:AdministrativeStaff))
+Declaration(Class(:Article))
+Declaration(Class(:AssistantProfessor))
+Declaration(Class(:AssociateProfessor))
+Declaration(Class(:Book))
+Declaration(Class(:Chair))
+Declaration(Class(:ClericalStaff))
+Declaration(Class(:College))
+Declaration(Class(:ConferencePaper))
+Declaration(Class(:Course))
+Declaration(Class(:Dean))
+Declaration(Class(:Department))
+Declaration(Class(:Director))
+Declaration(Class(:Employee))
+Declaration(Class(:Faculty))
+Declaration(Class(:FullProfessor))
+Declaration(Class(:GraduateCourse))
+Declaration(Class(:GraduateStudent))
+Declaration(Class(:Institute))
+Declaration(Class(:JournalArticle))
+Declaration(Class(:Lecturer))
+Declaration(Class(:Manual))
+Declaration(Class(:Organization))
+Declaration(Class(:Person))
+Declaration(Class(:PostDoc))
+Declaration(Class(:Professor))
+Declaration(Class(:Program))
+Declaration(Class(:Publication))
+Declaration(Class(:Research))
+Declaration(Class(:ResearchAssistant))
+Declaration(Class(:ResearchGroup))
+Declaration(Class(:Schedule))
+Declaration(Class(:Software))
+Declaration(Class(:Specification))
+Declaration(Class(:Student))
+Declaration(Class(:SystemsStaff))
+Declaration(Class(:TeachingAssistant))
+Declaration(Class(:TechnicalReport))
+Declaration(Class(:UndergraduateStudent))
+Declaration(Class(:University))
+Declaration(Class(:UnofficialPublication))
+Declaration(Class(:VisitingProfessor))
+Declaration(Class(:Work))
+Declaration(ObjectProperty(:advisor))
+Declaration(ObjectProperty(:affiliateOf))
+Declaration(ObjectProperty(:affiliatedOrganizationOf))
+Declaration(ObjectProperty(:degreeFrom))
+Declaration(ObjectProperty(:doctoralDegreeFrom))
+Declaration(ObjectProperty(:hasAlumnus))
+Declaration(ObjectProperty(:headOf))
+Declaration(ObjectProperty(:listedCourse))
+Declaration(ObjectProperty(:mastersDegreeFrom))
+Declaration(ObjectProperty(:member))
+Declaration(ObjectProperty(:memberOf))
+Declaration(ObjectProperty(:orgPublication))
+Declaration(ObjectProperty(:publicationAuthor))
+Declaration(ObjectProperty(:publicationDate))
+Declaration(ObjectProperty(:publicationResearch))
+Declaration(ObjectProperty(:researchProject))
+Declaration(ObjectProperty(:softwareDocumentation))
+Declaration(ObjectProperty(:softwareVersion))
+Declaration(ObjectProperty(:subOrganizationOf))
+Declaration(ObjectProperty(:takesCourse))
+Declaration(ObjectProperty(:teacherOf))
+Declaration(ObjectProperty(:teachingAssistantOf))
+Declaration(ObjectProperty(:tenured))
+Declaration(ObjectProperty(:undergraduateDegreeFrom))
+Declaration(ObjectProperty(:worksFor))
+Declaration(DataProperty(:age))
+Declaration(DataProperty(:emailAddress))
+Declaration(DataProperty(:name))
+Declaration(DataProperty(:officeNumber))
+Declaration(DataProperty(:researchInterest))
+Declaration(DataProperty(:telephone))
+Declaration(DataProperty(:title))
+AnnotationAssertion(rdfs:label :AdministrativeStaff "administrative staff worker")
+SubClassOf(:AdministrativeStaff :Employee)
+AnnotationAssertion(rdfs:label :Article "article")
+SubClassOf(:Article :Publication)
+AnnotationAssertion(rdfs:label :AssistantProfessor "assistant professor")
+SubClassOf(:AssistantProfessor :Professor)
+AnnotationAssertion(rdfs:label :AssociateProfessor "associate professor")
+SubClassOf(:AssociateProfessor :Professor)
+AnnotationAssertion(rdfs:label :Book "book")
+SubClassOf(:Book :Publication)
+AnnotationAssertion(rdfs:label :Chair "chair")
+EquivalentClasses(:Chair ObjectIntersectionOf(ObjectSomeValuesFrom(:headOf :Department) :Person))
+SubClassOf(:Chair :Professor)
+AnnotationAssertion(rdfs:label :ClericalStaff "clerical staff worker")
+SubClassOf(:ClericalStaff :AdministrativeStaff)
+AnnotationAssertion(rdfs:label :College "school")
+SubClassOf(:College :Organization)
+AnnotationAssertion(rdfs:label :ConferencePaper "conference paper")
+SubClassOf(:ConferencePaper :Article)
+AnnotationAssertion(rdfs:label :Course "teaching course")
+SubClassOf(:Course :Work)
+AnnotationAssertion(rdfs:label :Dean "dean")
+EquivalentClasses(:Dean ObjectIntersectionOf(ObjectSomeValuesFrom(:headOf :College)))
+SubClassOf(:Dean :Professor)
+AnnotationAssertion(rdfs:label :Department "university department")
+SubClassOf(:Department :Organization)
+AnnotationAssertion(rdfs:label :Director "director")
+EquivalentClasses(:Director ObjectIntersectionOf(ObjectSomeValuesFrom(:headOf :Program) :Person))
+AnnotationAssertion(rdfs:label :Employee "Employee")
+EquivalentClasses(:Employee ObjectIntersectionOf(ObjectSomeValuesFrom(:worksFor :Organization) :Person))
+AnnotationAssertion(rdfs:label :Faculty "faculty member")
+SubClassOf(:Faculty :Employee)
+AnnotationAssertion(rdfs:label :FullProfessor "full professor")
+SubClassOf(:FullProfessor :Professor)
+AnnotationAssertion(rdfs:label :GraduateCourse "Graduate Level Courses")
+SubClassOf(:GraduateCourse :Course)
+AnnotationAssertion(rdfs:label :GraduateStudent "graduate student")
+SubClassOf(:GraduateStudent :Person)
+SubClassOf(:GraduateStudent ObjectSomeValuesFrom(:takesCourse :GraduateCourse))
+AnnotationAssertion(rdfs:label :Institute "institute")
+SubClassOf(:Institute :Organization)
+AnnotationAssertion(rdfs:label :JournalArticle "journal article")
+SubClassOf(:JournalArticle :Article)
+AnnotationAssertion(rdfs:label :Lecturer "lecturer")
+SubClassOf(:Lecturer :Faculty)
+AnnotationAssertion(rdfs:label :Manual "manual")
+SubClassOf(:Manual :Publication)
+AnnotationAssertion(rdfs:label :Organization "organization")
+AnnotationAssertion(rdfs:label :Person "person")
+AnnotationAssertion(rdfs:label :PostDoc "post doctorate")
+SubClassOf(:PostDoc :Faculty)
+AnnotationAssertion(rdfs:label :Professor "professor")
+SubClassOf(:Professor :Faculty)
+AnnotationAssertion(rdfs:label :Program "program")
+SubClassOf(:Program :Organization)
+AnnotationAssertion(rdfs:label :Publication "publication")
+AnnotationAssertion(rdfs:label :Research "research work")
+SubClassOf(:Research :Work)
+AnnotationAssertion(rdfs:label :ResearchAssistant "university research assistant")
+SubClassOf(:ResearchAssistant :Person)
+SubClassOf(:ResearchAssistant ObjectSomeValuesFrom(:worksFor :ResearchGroup))
+AnnotationAssertion(rdfs:label :ResearchGroup "research group")
+SubClassOf(:ResearchGroup :Organization)
+AnnotationAssertion(rdfs:label :Schedule "schedule")
+AnnotationAssertion(rdfs:label :Software "software program")
+SubClassOf(:Software :Publication)
+AnnotationAssertion(rdfs:label :Specification "published specification")
+SubClassOf(:Specification :Publication)
+AnnotationAssertion(rdfs:label :Student "student")
+EquivalentClasses(:Student ObjectIntersectionOf(ObjectSomeValuesFrom(:takesCourse :Course) :Person))
+AnnotationAssertion(rdfs:label :SystemsStaff "systems staff worker")
+SubClassOf(:SystemsStaff :AdministrativeStaff)
+AnnotationAssertion(rdfs:label :TeachingAssistant "university teaching assistant")
+EquivalentClasses(:TeachingAssistant ObjectIntersectionOf(ObjectSomeValuesFrom(:teachingAssistantOf :Course) :Person))
+AnnotationAssertion(rdfs:label :TechnicalReport "technical report")
+SubClassOf(:TechnicalReport :Article)
+AnnotationAssertion(rdfs:label :UndergraduateStudent "undergraduate student")
+SubClassOf(:UndergraduateStudent :Student)
+AnnotationAssertion(rdfs:label :University "university")
+SubClassOf(:University :Organization)
+AnnotationAssertion(rdfs:label :UnofficialPublication "unnoficial publication")
+SubClassOf(:UnofficialPublication :Publication)
+AnnotationAssertion(rdfs:label :VisitingProfessor "visiting professor")
+SubClassOf(:VisitingProfessor :Professor)
+AnnotationAssertion(rdfs:label :Work "Work")
+AnnotationAssertion(rdfs:label :advisor "is being advised by")
+ObjectPropertyDomain(:advisor :Person)
+ObjectPropertyRange(:advisor :Professor)
+AnnotationAssertion(rdfs:label :affiliateOf "is affiliated with")
+ObjectPropertyDomain(:affiliateOf :Organization)
+ObjectPropertyRange(:affiliateOf :Person)
+AnnotationAssertion(rdfs:label :affiliatedOrganizationOf "is affiliated with")
+ObjectPropertyDomain(:affiliatedOrganizationOf :Organization)
+ObjectPropertyRange(:affiliatedOrganizationOf :Organization)
+AnnotationAssertion(rdfs:label :degreeFrom "has a degree from")
+InverseObjectProperties(:degreeFrom :hasAlumnus)
+ObjectPropertyDomain(:degreeFrom :Person)
+ObjectPropertyRange(:degreeFrom :University)
+AnnotationAssertion(rdfs:label :doctoralDegreeFrom "has a doctoral degree from")
+SubObjectPropertyOf(:doctoralDegreeFrom :degreeFrom)
+ObjectPropertyDomain(:doctoralDegreeFrom :Person)
+ObjectPropertyRange(:doctoralDegreeFrom :University)
+AnnotationAssertion(rdfs:label :hasAlumnus "has as an alumnus")
+ObjectPropertyDomain(:hasAlumnus :University)
+ObjectPropertyRange(:hasAlumnus :Person)
+AnnotationAssertion(rdfs:label :headOf "is the head of")
+SubObjectPropertyOf(:headOf :worksFor)
+AnnotationAssertion(rdfs:label :listedCourse "lists as a course")
+ObjectPropertyDomain(:listedCourse :Schedule)
+ObjectPropertyRange(:listedCourse :Course)
+AnnotationAssertion(rdfs:label :mastersDegreeFrom "has a masters degree from")
+SubObjectPropertyOf(:mastersDegreeFrom :degreeFrom)
+ObjectPropertyDomain(:mastersDegreeFrom :Person)
+ObjectPropertyRange(:mastersDegreeFrom :University)
+AnnotationAssertion(rdfs:label :member "has as a member")
+InverseObjectProperties(:memberOf :member)
+ObjectPropertyDomain(:member :Organization)
+ObjectPropertyRange(:member :Person)
+AnnotationAssertion(rdfs:label :memberOf "member of")
+AnnotationAssertion(rdfs:label :orgPublication "publishes")
+ObjectPropertyDomain(:orgPublication :Organization)
+ObjectPropertyRange(:orgPublication :Publication)
+AnnotationAssertion(rdfs:label :publicationAuthor "was written by")
+ObjectPropertyDomain(:publicationAuthor :Publication)
+ObjectPropertyRange(:publicationAuthor :Person)
+AnnotationAssertion(rdfs:label :publicationDate "was written on")
+ObjectPropertyDomain(:publicationDate :Publication)
+AnnotationAssertion(rdfs:label :publicationResearch "is about")
+ObjectPropertyDomain(:publicationResearch :Publication)
+ObjectPropertyRange(:publicationResearch :Research)
+AnnotationAssertion(rdfs:label :researchProject "has as a research project")
+ObjectPropertyDomain(:researchProject :ResearchGroup)
+ObjectPropertyRange(:researchProject :Research)
+AnnotationAssertion(rdfs:label :softwareDocumentation "is documented in")
+ObjectPropertyDomain(:softwareDocumentation :Software)
+ObjectPropertyRange(:softwareDocumentation :Publication)
+AnnotationAssertion(rdfs:label :softwareVersion "is version")
+ObjectPropertyDomain(:softwareVersion :Software)
+AnnotationAssertion(rdfs:label :subOrganizationOf "is part of")
+TransitiveObjectProperty(:subOrganizationOf)
+ObjectPropertyDomain(:subOrganizationOf :Organization)
+ObjectPropertyRange(:subOrganizationOf :Organization)
+AnnotationAssertion(rdfs:label :takesCourse "is taking")
+AnnotationAssertion(rdfs:label :teacherOf "teaches")
+ObjectPropertyDomain(:teacherOf :Faculty)
+ObjectPropertyRange(:teacherOf :Course)
+AnnotationAssertion(rdfs:label :teachingAssistantOf "is a teaching assistant for")
+ObjectPropertyDomain(:teachingAssistantOf :TeachingAssistant)
+ObjectPropertyRange(:teachingAssistantOf :Course)
+AnnotationAssertion(rdfs:label :tenured "is tenured:")
+ObjectPropertyDomain(:tenured :Professor)
+AnnotationAssertion(rdfs:label :undergraduateDegreeFrom "has an undergraduate degree from")
+SubObjectPropertyOf(:undergraduateDegreeFrom :degreeFrom)
+ObjectPropertyDomain(:undergraduateDegreeFrom :Person)
+ObjectPropertyRange(:undergraduateDegreeFrom :University)
+AnnotationAssertion(rdfs:label :worksFor "Works For")
+SubObjectPropertyOf(:worksFor :memberOf)
+AnnotationAssertion(rdfs:label :age "is age")
+DataPropertyDomain(:age :Person)
+AnnotationAssertion(rdfs:label :emailAddress "can be reached at")
+DataPropertyDomain(:emailAddress :Person)
+AnnotationAssertion(rdfs:label :name "name")
+AnnotationAssertion(rdfs:label :officeNumber "office room No.")
+AnnotationAssertion(rdfs:label :researchInterest "is researching")
+AnnotationAssertion(rdfs:label :telephone "telephone number")
+DataPropertyDomain(:telephone :Person)
+AnnotationAssertion(rdfs:label :title "title")
+DataPropertyDomain(:title :Person)
+)
