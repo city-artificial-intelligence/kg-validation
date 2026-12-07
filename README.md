@@ -1,4 +1,25 @@
-# Ontology Services Toolkit
+# KG Validation
+*Previously called Ontology Services Toolkit*
+
+We provide tools to evaluate whether your data (in RDF form) conforms to the data model, as described by its ontology.
+
+## Ontology evaluation and normalisation
+
+
+
+## Datalog rules generation
+
+Once we have identified what axioms from the normalised ontology will be treated as data constraints, we can proceed to transform them into Datalog rules. Detailed documentation of how this works is given in [Constraints](./src/uk/ac/city/kg/validation)*TODO fix link*
+
+
+## Datalog-based reasoning engines
+
+
+### Rulewerk
+*Work-in-progress*
+
+### RDFox
+*Needs updating*
 
 This branck uses the latest version of RDFox, which requires a special [license](https://www.cs.ox.ac.uk/isg/tools/RDFox/).
 
@@ -10,7 +31,8 @@ This toolkit relies on RDFox which is platform dependent.
 
 The ontology projection is being used by the [OptiqueVQS system](https://gitlab.com/ernesto.jimenez.ruiz/OptiqueVQS) [2,4], the [SIRIUS Geoscience image annotation and classification project](https://github.com/Sirius-sfi/geoscience-image-classification/tree/master/geoscience-image-classification), and the [OWL2Vec framework](https://gitlab.com/oholter/owl2vec). It also inspired the ontology graph projection used in [3]. 
 
-
+## Repository structure
+*Needs some restructuring*
 
 ## Related Publications
 
