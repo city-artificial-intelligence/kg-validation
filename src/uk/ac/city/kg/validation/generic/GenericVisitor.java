@@ -1,5 +1,7 @@
 package uk.ac.city.kg.validation.generic;
 
+import java.util.HashMap;
+
 import org.semanticweb.owlapi.model.OWLAnnotationAssertionAxiom;
 import org.semanticweb.owlapi.model.OWLAnnotationPropertyDomainAxiom;
 import org.semanticweb.owlapi.model.OWLAnnotationPropertyRangeAxiom;
@@ -41,240 +43,295 @@ import org.semanticweb.owlapi.model.OWLSymmetricObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLTransitiveObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.SWRLRule;
 
+/**
+ * A generic axiom visitor not tied to any proprietary implementation of Datalog reasoning engine
+ * GenericVisitor
+ */
+
+
 public class GenericVisitor implements OWLAxiomVisitor{
+    public int countAxiomsVisited;
+    public int axiomIndex;
+    public HashMap<Integer, String> visitedAxioms;
+
+    public GenericVisitor(){
+        axiomIndex = 0;
+        countAxiomsVisited = 0;
+        visitedAxioms = new HashMap<Integer,String>();
+    }
+
 
     @Override
     public void visit(OWLAnnotationAssertionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSubAnnotationPropertyOfAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLAnnotationPropertyDomainAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLAnnotationPropertyRangeAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSubClassOfAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLNegativeObjectPropertyAssertionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLAsymmetricObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLReflexiveObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDisjointClassesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDataPropertyDomainAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLObjectPropertyDomainAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLEquivalentObjectPropertiesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLNegativeDataPropertyAssertionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDifferentIndividualsAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDisjointDataPropertiesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDisjointObjectPropertiesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLObjectPropertyRangeAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLObjectPropertyAssertionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLFunctionalObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSubObjectPropertyOfAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDisjointUnionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSymmetricObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDataPropertyRangeAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLFunctionalDataPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLEquivalentDataPropertiesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLClassAssertionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLEquivalentClassesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDataPropertyAssertionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLTransitiveObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLIrreflexiveObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSubDataPropertyOfAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLInverseFunctionalObjectPropertyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSameIndividualAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLSubPropertyChainOfAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLInverseObjectPropertiesAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLHasKeyAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(SWRLRule rule) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        //visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDeclarationAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
     @Override
     public void visit(OWLDatatypeDefinitionAxiom axiom) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visit'");
+        this.axiomIndex++;
+        this.countAxiomsVisited++;
+        visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
     
 }

@@ -3,6 +3,14 @@
   "configurations": [
     {
         "type": "java",
+        "name": "VisitingClient",
+        "request": "launch",
+        "mainClass": "uk.ac.city.kg.validation.generic.VisitingClient",
+        "projectName": "ontology-driven-kg-validation",
+        "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
+    },
+    {
+        "type": "java",
         "name": "TestConstraintValidator",
         "request": "launch",
         "mainClass": "uk.ac.city.kg.validation.TestConstraintValidator",
