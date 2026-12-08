@@ -120,7 +120,7 @@
 			<artifactId>rdfox</artifactId>
 			<version>7.7.0</version>
     		<scope>system</scope>
-    		<systemPath>C:/Users/Ernes/RDFox_OST/RDFox-win64-x86_64-7.7/lib/JRDFox.jar</systemPath>    		
+    		<systemPath>/home/valentina/local-repos/RDFox-linux-x86_64-7.7a/lib/JRDFox.jar</systemPath>    		
   </dependency>
   
   <!-- JRDFox 2017 -->
