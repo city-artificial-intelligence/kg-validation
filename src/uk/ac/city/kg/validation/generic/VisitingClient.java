@@ -12,17 +12,16 @@ import org.semanticweb.owlapi.model.OWLOntologyManager;
  * Main client app, accepting ontology and data as input
  * VisitingClient
  */
-public class VisitingClient {
+public class VisitingClient{
 
 
-    //Load the ontology
 
-    //Visit the ontology
+
     public static void main(String[] args){
 
         OWLOntologyManager ontoManager = OWLManager.createOWLOntologyManager();
-        GenericVisitor visitor = new GenericVisitor();
-
+        GenericAxiomVisitor visitor = new GenericAxiomVisitor();
+        //Load the ontology
         String koalaPath = "/home/valentina/Data/protege_ontologies/koala.owl";
         File koalaFile = new File(koalaPath);
         OWLOntology koalaOnto;
@@ -33,12 +32,20 @@ public class VisitingClient {
         koalaOnto = null;
         e.printStackTrace();
        }
+
+        //Visit the ontology and classify axioms
+
        Set<OWLAxiom> koalaAxioms = koalaOnto.getAxioms();
        for(OWLAxiom axiom: koalaAxioms){
-            System.out.println(axiom.getAxiomType().toString());
+            //System.out.println(axiom.getAxiomType().toString());
             axiom.accept(visitor);
        }
 
+       //print axioms post-classification
+       int axiomVisited = visitor.visitedAxioms.size();
+       for (int i = 0; i<axiomVisited; i++) {
+        System.out.println(visitor.visitedAxioms.get(i));
+       }
     }
-    
+
 }

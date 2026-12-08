@@ -49,14 +49,18 @@ import org.semanticweb.owlapi.model.SWRLRule;
  */
 
 
-public class GenericVisitor implements OWLAxiomVisitor{
+public class GenericAxiomVisitor implements OWLAxiomVisitor{
     public int countAxiomsVisited;
     public int axiomIndex;
+    public boolean isDataConstraint;
+    public int countDataConstraints;
     public HashMap<Integer, String> visitedAxioms;
 
-    public GenericVisitor(){
+    public GenericAxiomVisitor(){
         axiomIndex = 0;
         countAxiomsVisited = 0;
+        isDataConstraint = false;
+        countDataConstraints = 0;
         visitedAxioms = new HashMap<Integer,String>();
     }
 
@@ -189,8 +193,20 @@ public class GenericVisitor implements OWLAxiomVisitor{
 
     @Override
     public void visit(OWLFunctionalObjectPropertyAxiom axiom) {
+        this.isDataConstraint = false;
         this.axiomIndex++;
         this.countAxiomsVisited++;
+        //If it's a named object then it is a simple axiom
+        // TODO define an axiom grouping simple -complex -etc...
+		if (!axiom.getProperty().isAnonymous()){
+			
+			this.isDataConstraint=true;
+			this.countDataConstraints++;
+            //Adding to axiomMap only if it's simple axiom
+			//String ax_id = "Ax"+ axiom_index;
+			//AxiomMap.put(ax_id, ax);
+						        
+
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
@@ -226,6 +242,16 @@ public class GenericVisitor implements OWLAxiomVisitor{
     public void visit(OWLFunctionalDataPropertyAxiom axiom) {
         this.axiomIndex++;
         this.countAxiomsVisited++;
+        this.isDataConstraint = false;
+        //If it's a named object then it is a simple axiom
+        if (!axiom.getProperty().isAnonymous()){
+			
+			isDataConstraint=true;
+			this.countDataConstraints++;
+			//String ax_id = "Ax"+ax_index++;
+			//AxiomMap.put(ax_id, ax);
+
+
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
