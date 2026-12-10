@@ -52,9 +52,15 @@ import org.semanticweb.owlapi.model.SWRLRule;
 public class GenericAxiomVisitor implements OWLAxiomVisitor{
     public int countAxiomsVisited;
     public int axiomIndex;
+    public String axiomCode;
     public boolean isDataConstraint;
     public int countDataConstraints;
     public HashMap<Integer, String> visitedAxioms;
+    /*Example ax34, [axiomType, fullAxiom, resolved], where resolved means it doesn't
+    * need further breakdown.
+     */
+    public AxiomDataCollector axiomData;
+    public HashMap<Integer,AxiomDataCollector> categoriseVisitedAxioms;
 
     public GenericAxiomVisitor(){
         axiomIndex = 0;
@@ -62,14 +68,17 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
         isDataConstraint = false;
         countDataConstraints = 0;
         visitedAxioms = new HashMap<Integer,String>();
+        categoriseVisitedAxioms = new  HashMap<Integer,AxiomDataCollector>();
     }
 
 
     @Override
     public void visit(OWLAnnotationAssertionAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
     }
 
     @Override
@@ -95,9 +104,22 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
 
     @Override
     public void visit(OWLSubClassOfAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
+        this.axiomCode = "ax" + String.valueOf(this.axiomIndex);
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        axiomData.axiomIndexUpdate(axiomCode); //at this level is the same
+        if(!axiom.getSubClass().isAnonymous() && !axiom.getSuperClass().isAnonymous()){
+            axiomData.resolutionUpdate("resolved");
+        }
+        if (!axiom.getSubClass().isAnonymous() && axiom.getSuperClass().isAnonymous()){
+           // System.out.println("Filler class needs resolution in OWLSubClassOfAxiom" + axiom.toString());
+            axiomData.resolutionUpdate("unresolved");
+            
+        }
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
+        
     }
 
     @Override
@@ -205,7 +227,7 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
             //Adding to axiomMap only if it's simple axiom
 			//String ax_id = "Ax"+ axiom_index;
 			//AxiomMap.put(ax_id, ax);
-						        
+        }			        
 
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
@@ -250,7 +272,7 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
 			this.countDataConstraints++;
 			//String ax_id = "Ax"+ax_index++;
 			//AxiomMap.put(ax_id, ax);
-
+        }
 
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
@@ -262,6 +284,7 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
+    //TODO Why didn't Pipa implement this? Is it because it's not a Data Constraint?
     @Override
     public void visit(OWLClassAssertionAxiom axiom) {
         this.axiomIndex++;

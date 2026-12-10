@@ -1295,7 +1295,7 @@ public abstract class ConstraintCreator implements OWLAxiomVisitor {
 		
 		if (!ax.getSubClass().isAnonymous() && ax.getSuperClass().isAnonymous()){
 			String sub_cls = ax.getSubClass().asOWLClass().toStringID();			
-			ax.getSuperClass().accept(visitor);			
+			ax.getSuperClass().accept(visitor);			// this updates isDataConstraint
 			
 			//System.out.println(ax);
 			if (isDataConstraint){
