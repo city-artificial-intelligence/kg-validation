@@ -58,7 +58,7 @@ public static String axiomRenderer( OWLAxiom axiom){
        Set<OWLAxiom> koalaAxioms = koalaOnto.getAxioms();
        for(OWLAxiom axiom: koalaAxioms){
             //System.out.println(axiom.getAxiomType().toString());
-            System.out.println(axiomRenderer(axiom));
+            //System.out.println(axiomRenderer(axiom));
             axiom.accept(AxiomVisitor);
        }
 
@@ -83,18 +83,19 @@ for (Integer entry: AxiomVisitor.categoriseVisitedAxioms.keySet()){
     //String axiomType = fullEntry.getAxiomType();
     String resolution = fullEntry.getResolution() ;
     if(resolution.equals("unresolved")){
-        System.out.println("Axiom unresolved:\n" + axiomRenderer(axiom1));
+        //System.out.println("Axiom unresolved:\n" + axiomRenderer(axiom1));
         //axiom.accept(expressionVisitor);
     }else if (resolution.equals("resolved")){
         countRuleCandidate++;
-        System.out.println("Axiom resolved:\n" + axiomRenderer(axiom1));
+       // System.out.println("Axiom resolved:\n" + axiomRenderer(axiom1));
         ruleCandidates.put(countRuleCandidate, axiom1);
     }
     }
 
     System.out.println("There are " + countRuleCandidate + " axiom candidates for Datalog rules");
-  for(int i=0; i<countRuleCandidate; i++){
+  for(int i=1; i<=countRuleCandidate; i++){
         OWLAxiom axiom2 = ruleCandidates.get(i);
+        System.out.println(axiomRenderer(axiom2));
         buildRule = new GenericDatalogRuleBuilder(axiom2);
         buildRule.convertSimpleAxiomToDatalogRule();
     }

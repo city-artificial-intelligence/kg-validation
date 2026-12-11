@@ -53,8 +53,9 @@ public class TestConstraintValidator extends ConstraintValidator{
  	            .toString();	        
     	 System.out.println(userDirectory);
     	
-    	OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(userDirectory + "/data/projection/testVQS02_top-bottom-propagation.owl"));
-    	
+    	//OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(userDirectory + "/data/projection/testVQS02_top-bottom-propagation.owl"));
+    	OWLOntology onto = OWLManager.createOWLOntologyManager().
+		loadOntologyFromOntologyDocument(new File("/home/valentina/Data/protege_ontologies/koala.owl"));
     	TestConstraintValidator validator_test = new TestConstraintValidator(onto);
     	
     	validator_test.performDataConstraintValidation();
