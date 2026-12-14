@@ -43,6 +43,8 @@ import org.semanticweb.owlapi.model.OWLSymmetricObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLTransitiveObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.SWRLRule;
 
+import uk.ac.city.kg.validation.generic.AxiomDataCollector.RESOLUTION_TYPE;
+
 /**
  * A generic axiom visitor not tied to any proprietary implementation of Datalog reasoning engine
  * GenericVisitor
@@ -78,28 +80,40 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        this.axiomData.resolutionUpdate(RESOLUTION_TYPE.NONLOGICAL);
         categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
     }
 
     @Override
     public void visit(OWLSubAnnotationPropertyOfAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        this.axiomData.resolutionUpdate(RESOLUTION_TYPE.NONLOGICAL);
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
+
     }
 
     @Override
     public void visit(OWLAnnotationPropertyDomainAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        this.axiomData.resolutionUpdate(RESOLUTION_TYPE.NONLOGICAL);
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
     }
 
     @Override
     public void visit(OWLAnnotationPropertyRangeAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        this.axiomData.resolutionUpdate(RESOLUTION_TYPE.NONLOGICAL);
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
+
     }
 
     @Override
@@ -111,11 +125,11 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
         axiomData.axiomIndexUpdate(axiomCode); //at this level is the same
         if(!axiom.getSubClass().isAnonymous() && !axiom.getSuperClass().isAnonymous()){
-            axiomData.resolutionUpdate("resolved");
+            axiomData.resolutionUpdate(RESOLUTION_TYPE.RESOLVED);
         }
         if (!axiom.getSubClass().isAnonymous() && axiom.getSuperClass().isAnonymous()){
            // System.out.println("Filler class needs resolution in OWLSubClassOfAxiom" + axiom.toString());
-            axiomData.resolutionUpdate("unresolved");
+            axiomData.resolutionUpdate(RESOLUTION_TYPE.UNRESOLVED);
             
         }
         categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
@@ -284,7 +298,6 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
     }
 
-    //TODO Why didn't Pipa implement this? Is it because it's not a Data Constraint?
     @Override
     public void visit(OWLClassAssertionAxiom axiom) {
         this.axiomIndex++;
@@ -371,16 +384,22 @@ public class GenericAxiomVisitor implements OWLAxiomVisitor{
 
     @Override
     public void visit(OWLDeclarationAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        this.axiomData.resolutionUpdate(RESOLUTION_TYPE.NONLOGICAL);
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
+
     }
 
     @Override
     public void visit(OWLDatatypeDefinitionAxiom axiom) {
+        this.axiomData = new AxiomDataCollector(axiom);
         this.axiomIndex++;
         this.countAxiomsVisited++;
         visitedAxioms.put(this.axiomIndex, axiom.getAxiomType().toString());
+        categoriseVisitedAxioms.put(this.axiomIndex, axiomData);
     }
     
 }

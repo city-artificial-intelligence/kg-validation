@@ -6,7 +6,7 @@ import org.semanticweb.owlapi.model.OWLAxiom;
 public class AxiomDataCollector {
     OWLAxiom axiom;
     private String axiomType;
-    private String resolution;
+    private RESOLUTION_TYPE resolution;
     private String axiomIndex;
     private String parentAxiomIndex;
     private Integer recursivityDepth;
@@ -18,14 +18,12 @@ public class AxiomDataCollector {
         axiomIndex = null;
         parentAxiomIndex = null;
         recursivityDepth = 0;
-
-
     }
 
     public AxiomDataCollector(OWLAxiom inputAxiom){
         axiom = inputAxiom;
         axiomType = inputAxiom.getAxiomType().toString();
-        resolution = "unresolved";
+        resolution = RESOLUTION_TYPE.UNRESOLVED;
   
     }
 
@@ -35,10 +33,14 @@ public class AxiomDataCollector {
     }catch(Exception e){
         e.printStackTrace();
         return null;
+        }
     }
-    }
+
+    public enum RESOLUTION_TYPE {RESOLVED, UNRESOLVED,NONLOGICAL};
+
+
     public String getAxiomType(){return this.axiomType;}
-    public String getResolution(){return this.resolution;}
+    public RESOLUTION_TYPE getResolution(){return this.resolution;}
     public String getAxiomIndex(){return this.axiomIndex;}
     public String getParentAxiomIndex(){return this.parentAxiomIndex;}
     public Integer getRecursivityDepth(){return this.recursivityDepth;}
@@ -53,7 +55,7 @@ public class AxiomDataCollector {
         this.axiomType = newAxiomType;
     }
 
-    public void resolutionUpdate(String newResolution){
+    public void resolutionUpdate(RESOLUTION_TYPE newResolution){
         this.resolution = newResolution;
     }
 

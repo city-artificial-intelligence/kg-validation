@@ -6,7 +6,7 @@
   <name>ontology-driven-kg-validation</name>
   <description>Ontology-driven Knowledge Graph Valuidation</description>
   <build>
-    <sourceDirectory>src</sourceDirectory>
+    <sourceDirectory>src/main</sourceDirectory>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>

@@ -1,9 +1,7 @@
 package uk.ac.city.kg.validation.generic;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Set;
 
 import org.semanticweb.owlapi.apibinding.OWLManager;
@@ -14,6 +12,8 @@ import org.semanticweb.owlapi.model.OWLOntologyManager;
 import org.semanticweb.owlapi.io.OWLObjectRenderer;
 import org.semanticweb.owlapi.manchestersyntax.renderer.ManchesterOWLSyntaxOWLObjectRendererImpl;
 import org.semanticweb.owlapi.util.SimpleShortFormProvider;
+
+import uk.ac.city.kg.validation.generic.AxiomDataCollector.RESOLUTION_TYPE;
 /**
  * Main client app, accepting ontology and data as input
  * VisitingClient
@@ -37,6 +37,7 @@ public static String axiomRenderer( OWLAxiom axiom){
 
     public static void main(String[] args){
         HashMap<Integer, OWLAxiom> ruleCandidates = new HashMap<Integer, OWLAxiom>();
+        HashMap<Integer, OWLAxiom> nonLogicalAxioms = new HashMap<Integer, OWLAxiom>();
         OWLOntologyManager ontoManager = OWLManager.createOWLOntologyManager();
         GenericAxiomVisitor AxiomVisitor = new GenericAxiomVisitor();
         //GenericClassExpressionVisitor expressionVisitor = new GenericClassExpressionVisitor();
@@ -69,30 +70,35 @@ public static String axiomRenderer( OWLAxiom axiom){
     //    }
 
 
-    System.out.println("\nThe client visited " + AxiomVisitor.visitedAxioms.size() + " axioms and found "+
-AxiomVisitor.categoriseVisitedAxioms.size()+ "axioms unresolved.\n");
+    System.out.println("\nThe client visited " + AxiomVisitor.visitedAxioms.size() + " axioms.\n");
     
     int countRuleCandidate = 0;
-//Extract all the unresolved axioms and process them further
-//Don't use i++ for loop as the integers are not consecutive in keySet() - TODO change to String
-for (Integer entry: AxiomVisitor.categoriseVisitedAxioms.keySet()){
+    int countNonLogical = 0;
+    int countUnresolved = 0;
+
+    for (Integer entry: AxiomVisitor.categoriseVisitedAxioms.keySet()){
     AxiomDataCollector fullEntry = AxiomVisitor.categoriseVisitedAxioms.get(entry);
     //System.out.println(fullEntry.getAxiom());
     OWLAxiom axiom1 = fullEntry.getAxiom();
     //String axiomIndex = fullEntry.getAxiomIndex();
     //String axiomType = fullEntry.getAxiomType();
-    String resolution = fullEntry.getResolution() ;
-    if(resolution.equals("unresolved")){
+    RESOLUTION_TYPE resolution = fullEntry.getResolution() ;
+    if(resolution.equals(RESOLUTION_TYPE.UNRESOLVED)){
+        countUnresolved++;
         //System.out.println("Axiom unresolved:\n" + axiomRenderer(axiom1));
         //axiom.accept(expressionVisitor);
-    }else if (resolution.equals("resolved")){
+    }else if (resolution.equals(RESOLUTION_TYPE.RESOLVED)){
         countRuleCandidate++;
        // System.out.println("Axiom resolved:\n" + axiomRenderer(axiom1));
         ruleCandidates.put(countRuleCandidate, axiom1);
+    }else if (resolution.equals(RESOLUTION_TYPE.NONLOGICAL)){
+        countNonLogical++;
+        nonLogicalAxioms.put(countNonLogical, axiom1);
     }
     }
-
+    System.out.println("There are " + countNonLogical + " non-logical axioms in the ontology");
     System.out.println("There are " + countRuleCandidate + " axiom candidates for Datalog rules");
+    System.out.println("There are " + countUnresolved + " unresolved axioms in the ontology");
   for(int i=1; i<=countRuleCandidate; i++){
         OWLAxiom axiom2 = ruleCandidates.get(i);
         System.out.println(axiomRenderer(axiom2));
