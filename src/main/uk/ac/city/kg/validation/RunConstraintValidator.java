@@ -15,9 +15,9 @@ import uk.ac.city.kg.validation.utils.Utility;
 /**
  * Test class to see the generated datalog clauses for the selected constraints
  */
-public class TestConstraintValidator extends ConstraintValidator{
+public class RunConstraintValidator extends ConstraintValidator{
 
-	public TestConstraintValidator(OWLOntology ontology) throws OWLOntologyCreationException {		
+	public RunConstraintValidator(OWLOntology ontology) throws OWLOntologyCreationException {		
 		// TODO Auto-generated constructor stub
 		super(ontology);
 	}
@@ -46,6 +46,7 @@ public class TestConstraintValidator extends ConstraintValidator{
 	
 	
     public static void main(String[] args) throws Exception {
+		String inputOnto = "/home/valentina/Data/protege_ontologies/koala.owl";
     	
     	 String userDirectory = FileSystems.getDefault()
  	            .getPath("")
@@ -55,8 +56,8 @@ public class TestConstraintValidator extends ConstraintValidator{
     	
     	//OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(userDirectory + "/data/projection/testVQS02_top-bottom-propagation.owl"));
     	OWLOntology onto = OWLManager.createOWLOntologyManager().
-		loadOntologyFromOntologyDocument(new File("/home/valentina/Data/protege_ontologies/koala.owl"));
-    	TestConstraintValidator validator_test = new TestConstraintValidator(onto);
+		loadOntologyFromOntologyDocument(new File(inputOnto));
+    	RunConstraintValidator validator_test = new RunConstraintValidator(onto);
     	
     	validator_test.performDataConstraintValidation();
     	

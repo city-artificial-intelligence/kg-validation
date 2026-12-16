@@ -1,6 +1,15 @@
 {
   "version": "0.2.0",
   "configurations": [
+
+    {
+        "type": "java",
+        "name": "ConstraintValidatorManager",
+        "request": "launch",
+        "mainClass": "uk.ac.city.kg.validation.ConstraintValidatorManager",
+        "projectName": "kg-quality-ontology-driven-kg-validation",
+         "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
+    },
     {
         "type": "java",
         "name": "VisitingClient",
@@ -11,9 +20,9 @@
     },
     {
         "type": "java",
-        "name": "TestConstraintValidator",
+        "name": "RunConstraintValidator",
         "request": "launch",
-        "mainClass": "uk.ac.city.kg.validation.TestConstraintValidator",
+        "mainClass": "uk.ac.city.kg.validation.RunConstraintValidator",
         "projectName": "ontology-driven-kg-validation",
         "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
     },
