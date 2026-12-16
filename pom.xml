@@ -22,6 +22,24 @@
             <artifactId>maven-surefire-plugin</artifactId>
             <version>3.5.2</version>
         </plugin>
+         <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>add-source</goal>
+            </goals>
+            <configuration>
+              <sources>
+                <!-- Double-check your folder name! If it has an 's', use src/experiments/java -->
+                <source>src/experiments</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       
     </plugins>
         
@@ -74,11 +92,12 @@
     <artifactId>slf4j-api</artifactId>
     <version>1.7.18</version>
   </dependency>
-  <dependency>
+  <!--Commented out to avoid warning about SLF4J multiple binding. logic-classic is summoned by eclipse.rdf4j-->
+  <!-- <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-simple</artifactId>
     <version>1.7.18</version>
-  </dependency>
+  </dependency> -->
   
 
   

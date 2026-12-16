@@ -4,12 +4,14 @@
 
     {
         "type": "java",
-        "name": "ConstraintValidatorManager",
+        "name": "RunValidationOnLUBMDataset",
         "request": "launch",
-        "mainClass": "uk.ac.city.kg.validation.ConstraintValidatorManager",
+        "mainClass": "sampleDatasets.RunValidationOnLUBMDataset",
         "projectName": "kg-quality-ontology-driven-kg-validation",
-         "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
+        "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
+
     },
+
     {
         "type": "java",
         "name": "VisitingClient",
