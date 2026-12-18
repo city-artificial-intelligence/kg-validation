@@ -1,7 +1,13 @@
 {
   "version": "0.2.0",
   "configurations": [
-
+    {
+        "type": "java",
+        "name": "RunDescriptiveOnDISO",
+        "request": "launch",
+        "mainClass": "DISO.RunDescriptiveOnDISO",
+        "projectName": "kg-quality-ontology-driven-kg-validation"
+    },
     {
         "type": "java",
         "name": "RunValidationOnLUBMDataset",
@@ -9,9 +15,7 @@
         "mainClass": "sampleDatasets.RunValidationOnLUBMDataset",
         "projectName": "kg-quality-ontology-driven-kg-validation",
         "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
-
     },
-
     {
         "type": "java",
         "name": "VisitingClient",
