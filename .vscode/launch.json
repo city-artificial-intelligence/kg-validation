@@ -3,10 +3,19 @@
   "configurations": [
     {
         "type": "java",
+        "name": "OntologyStatisticsCollector",
+        "request": "launch",
+        "mainClass": "uk.ac.city.kg.validation.generic.OntologyStatisticsCollector",
+        "projectName": "kg-quality-ontology-driven-kg-validation",
+        "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
+    },
+    {
+        "type": "java",
         "name": "RunDescriptiveOnDISO",
         "request": "launch",
         "mainClass": "DISO.RunDescriptiveOnDISO",
-        "projectName": "kg-quality-ontology-driven-kg-validation"
+        "projectName": "kg-quality-ontology-driven-kg-validation",
+        "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
     },
     {
         "type": "java",

@@ -6,11 +6,22 @@ package DISO;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
+
+import org.semanticweb.owlapi.apibinding.OWLManager;
+import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLClass;
+import org.semanticweb.owlapi.model.OWLOntology;
+import org.semanticweb.owlapi.model.OWLOntologyManager;
+import org.semanticweb.owlapi.model.parameters.Imports;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import uk.ac.city.kg.validation.generic.OntologyStatisticsCollector;
 
 public class RunDescriptiveOnDISO implements ExperimentListInterface{
 	public Map<String,JsonNode> experimentSet;
@@ -82,13 +93,39 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
 		}
 	}
 
+    public void runDescriptiveAnalysis(HashMap<String,String> singleExperimentConfig){
+         OWLOntologyManager ontoManager= OWLManager.createOWLOntologyManager();
+         OntologyStatisticsCollector collectStats = new OntologyStatisticsCollector();
+            OWLOntology inputOnto;
+            try{
+                //TODO Should I ignore ontology imports? Create method that does that
+		        inputOnto = ontoManager.loadOntologyFromOntologyDocument(new File(singleExperimentConfig.get("onto_path")));
+            }catch (Exception e){
+                e.printStackTrace();
+                inputOnto = null;
+            }
+        System.out.println("Let's describe " + inputOnto.getOntologyID());
+
+            HashMap<String,String> collectCounts = collectStats.collectSubSetStastitics(inputOnto);
+                   for(String metric:collectCounts.keySet()){
+                        System.out.println(metric + "\t" + collectCounts.get(metric));
+                   }
+
+        
+    }
+    
+    
     public static void main(String[] args) {
         RunDescriptiveOnDISO exp = new RunDescriptiveOnDISO();
         String configPath = "/home/valentina/git-repos/data-repos/test_diso_out/sample.json";
         exp.readExperimentList(configPath);
         exp.printExperimentList();
-        
-        
+
+        for(String experiment:exp.experimentSet.keySet()){
+            JsonNode singleExperiment = exp.experimentSet.get(experiment);
+            HashMap<String,String> singleExperimentConfig = exp.readExperimentConfigs(singleExperiment);
+            exp.runDescriptiveAnalysis(singleExperimentConfig);
+        }
     }
    
     
