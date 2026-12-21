@@ -21,6 +21,7 @@ import org.semanticweb.owlapi.model.parameters.Imports;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import uk.ac.city.kg.validation.RunConstraintValidator;
 import uk.ac.city.kg.validation.generic.OntologyStatisticsCollector;
 
 public class RunDescriptiveOnDISO implements ExperimentListInterface{
@@ -94,8 +95,8 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
 	}
 
     public void runDescriptiveAnalysis(HashMap<String,String> singleExperimentConfig){
-         OWLOntologyManager ontoManager= OWLManager.createOWLOntologyManager();
-         OntologyStatisticsCollector collectStats = new OntologyStatisticsCollector();
+        OWLOntologyManager ontoManager= OWLManager.createOWLOntologyManager();
+        OntologyStatisticsCollector collectStats = new OntologyStatisticsCollector();
             OWLOntology inputOnto;
             try{
                 //TODO Should I ignore ontology imports? Create method that does that
@@ -104,17 +105,55 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
                 e.printStackTrace();
                 inputOnto = null;
             }
-        System.out.println("Let's describe " + inputOnto.getOntologyID());
-
-            HashMap<String,String> collectCounts = collectStats.collectSubSetStastitics(inputOnto);
-                   for(String metric:collectCounts.keySet()){
-                        System.out.println(metric + "\t" + collectCounts.get(metric));
-                   }
-
         
+        if (inputOnto != null) {
+        System.out.println("\n\nLet's describe " + inputOnto.getOntologyID());
+        }
+        else {
+            System.out.println("No ontology found for experiment " + singleExperimentConfig.get("onto_name") + "\n Skipping \n");
+            return;
+        }
+        HashMap<String,String> collectCounts = collectStats.collectSubSetStastitics(inputOnto);
+        for(String metric:collectCounts.keySet()){
+            System.out.println(metric + "\t" + collectCounts.get(metric));
+        }
+
+        HashMap<String,String> axiomTypeCounts = collectStats.collectAxiomTypes(inputOnto);
+        for(String type:axiomTypeCounts.keySet()){
+            String count = axiomTypeCounts.get(type);
+            if (Integer.valueOf(count)>0){
+            System.out.println(type + "\t" + count);
+            }
+        }
     }
     
-    
+    public void runAxiomValidation(HashMap<String,String> singleExperimentConfig){
+        OWLOntologyManager ontoManager= OWLManager.createOWLOntologyManager();
+        OWLOntology inputOnto;
+        try{
+            //TODO Should I ignore ontology imports? Create method that does that
+            inputOnto = ontoManager.loadOntologyFromOntologyDocument(new File(singleExperimentConfig.get("onto_path")));
+        }catch (Exception e){
+            e.printStackTrace();
+            inputOnto = null;
+        }
+
+        if (inputOnto != null) {
+            System.out.println("\n\nLet's validate " + inputOnto.getOntologyID());
+        } else {
+            System.out.println("No ontology found for experiment " + singleExperimentConfig.get("onto_name") + "\n Skipping \n");
+            return;
+        }
+        
+        try{
+            RunConstraintValidator validator_test = new RunConstraintValidator(inputOnto);
+    	    validator_test.performDataConstraintValidation();
+            }catch(Exception e){
+                e.printStackTrace();
+            }
+
+
+    }
     public static void main(String[] args) {
         RunDescriptiveOnDISO exp = new RunDescriptiveOnDISO();
         String configPath = "/home/valentina/git-repos/data-repos/test_diso_out/sample.json";
@@ -125,6 +164,7 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
             JsonNode singleExperiment = exp.experimentSet.get(experiment);
             HashMap<String,String> singleExperimentConfig = exp.readExperimentConfigs(singleExperiment);
             exp.runDescriptiveAnalysis(singleExperimentConfig);
+            exp.runAxiomValidation(singleExperimentConfig);
         }
     }
    

@@ -46,7 +46,8 @@ public class RunConstraintValidator extends ConstraintValidator{
 	
 	
     public static void main(String[] args) throws Exception {
-		String inputOnto = "/home/valentina/Data/protege_ontologies/koala.owl";
+		//String inputOnto = "/home/valentina/Data/protege_ontologies/koala.owl";
+		String inputOnto = "/home/valentina/git-repos/data-repos/diso_onto_only/agentic/owl-s.ttl";
     	
     	 String userDirectory = FileSystems.getDefault()
  	            .getPath("")
@@ -55,8 +56,7 @@ public class RunConstraintValidator extends ConstraintValidator{
     	 System.out.println(userDirectory);
     	
     	//OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(userDirectory + "/data/projection/testVQS02_top-bottom-propagation.owl"));
-    	OWLOntology onto = OWLManager.createOWLOntologyManager().
-		loadOntologyFromOntologyDocument(new File(inputOnto));
+    	OWLOntology onto = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(inputOnto));
     	RunConstraintValidator validator_test = new RunConstraintValidator(onto);
     	
     	validator_test.performDataConstraintValidation();

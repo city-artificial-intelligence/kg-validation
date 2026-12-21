@@ -2,9 +2,11 @@ package uk.ac.city.kg.validation.generic;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 import org.semanticweb.owlapi.apibinding.OWLManager;
+import org.semanticweb.owlapi.model.AxiomType;
 import org.semanticweb.owlapi.model.OWLAxiom;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLOntology;
@@ -51,6 +53,20 @@ public class OntologyStatisticsCollector {
         return collectCounts;
 
     }
+
+    public HashMap<String, String> collectAxiomTypes(OWLOntology inputOnto){
+
+
+        HashMap<String, String> axiomCounts = new HashMap<String, String >();
+
+        for (AxiomType<?> type : AxiomType.AXIOM_TYPES) {
+            String typeString = type.toString();
+            int count = inputOnto.getAxiomCount(type, Imports.EXCLUDED);
+            axiomCounts.put(typeString, String.valueOf(count));
+        }
+        return axiomCounts;
+    }
+
     public static void main(String[] args) {
         OntologyStatisticsCollector stats = new OntologyStatisticsCollector();
         //load sample ontology
@@ -72,7 +88,13 @@ public class OntologyStatisticsCollector {
         System.out.println(metric + "\t" + collectCounts.get(metric));
        }
 
-
+        HashMap<String,String> axiomTypeCounts = stats.collectAxiomTypes(koalaOnto);
+        for(String type:axiomTypeCounts.keySet()){
+            String count = axiomTypeCounts.get(type);
+            if (Integer.valueOf(count)>0){
+            System.out.println(type + "\t" + count);
+        }
+                }
 
     }
 }

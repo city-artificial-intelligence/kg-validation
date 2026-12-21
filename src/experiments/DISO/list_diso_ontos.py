@@ -53,14 +53,15 @@ for key in ttl_categories:
 
 experiment_setup= {
     "onto_name": "",
+    "onto_format" :"",
     "onto_path": "",
     "onto_class": ""
 
 }
-
+all_onto_collect = owl_onto_collect | ttl_onto_collect
 experiment_config = {}
 count_experiment = 0
-for category_path, ontolist in owl_onto_collect.items():
+for category_path, ontolist in all_onto_collect.items():
     category = os.path.basename(category_path)
     if ontolist:
         for onto in ontolist:
@@ -69,6 +70,12 @@ for category_path, ontolist in owl_onto_collect.items():
             tmp_experiment_setup["onto_name"] = os.path.basename(onto)
             tmp_experiment_setup["onto_path"] = onto
             tmp_experiment_setup["onto_class"] = category
+            if onto.endswith(".owl"):
+                tmp_experiment_setup["onto_format"] = "owl"
+            elif onto.endswith(".ttl"):
+                tmp_experiment_setup["onto_format"] = "ttl"
+            else:
+                raise(Exception)
             exp_code = "experiment" + str(count_experiment)
             experiment_config[exp_code] = tmp_experiment_setup
 
