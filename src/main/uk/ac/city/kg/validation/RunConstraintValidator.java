@@ -2,8 +2,11 @@ package uk.ac.city.kg.validation;
 
 
 import java.nio.file.FileSystems;
+import java.util.Collection;
+import java.util.Set;
 import java.io.File;
 
+import org.semanticweb.HermiT.model.DLClause;
 import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
@@ -29,6 +32,14 @@ public class RunConstraintValidator extends ConstraintValidator{
 		Utility.println(text_constraint_rules);
 		
 		
+	}
+
+	public String runDataConstraintValidation() throws Exception{
+		Collection<DLClause> datalog_clauses =  constraint_creator.getDataConstraintsClauses();
+		String text_constraint_rules = RuleHelperExtended.getTextAndPrefixes(datalog_clauses);
+		//Utility.println(text_constraint_rules);
+		//TODO return the datalog_clauses, and then decide what to do with them?
+		return text_constraint_rules;
 	}
 
 	@Override

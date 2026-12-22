@@ -5,6 +5,8 @@
 package DISO;
 
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -127,9 +129,10 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
         }
     }
     
-    public void runAxiomValidation(HashMap<String,String> singleExperimentConfig){
+    public String runAxiomValidation(HashMap<String,String> singleExperimentConfig){
         OWLOntologyManager ontoManager= OWLManager.createOWLOntologyManager();
         OWLOntology inputOnto;
+        String datalog_rules_text;
         try{
             //TODO Should I ignore ontology imports? Create method that does that
             inputOnto = ontoManager.loadOntologyFromOntologyDocument(new File(singleExperimentConfig.get("onto_path")));
@@ -142,21 +145,35 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
             System.out.println("\n\nLet's validate " + inputOnto.getOntologyID());
         } else {
             System.out.println("No ontology found for experiment " + singleExperimentConfig.get("onto_name") + "\n Skipping \n");
-            return;
+            return null;
         }
         
         try{
             RunConstraintValidator validator_test = new RunConstraintValidator(inputOnto);
-    	    validator_test.performDataConstraintValidation();
+    	    datalog_rules_text = validator_test.runDataConstraintValidation();
             }catch(Exception e){
                 e.printStackTrace();
+                return null;
             }
+        return datalog_rules_text;
+
+    }
+
+    public void printDescriptiveAnalysisToFile(){
+
+        
+    }
+
+    public void printDatalogToFile(String datalog_rules, String outputPath) throws IOException{
+        FileWriter writer = new FileWriter(outputPath, false);
+        writer.write(datalog_rules);
+        writer.close();
 
 
     }
     public static void main(String[] args) {
         RunDescriptiveOnDISO exp = new RunDescriptiveOnDISO();
-        String configPath = "/home/valentina/git-repos/data-repos/test_diso_out/sample.json";
+        String configPath = "/home/valentina/git-repos/data-repos/test_diso_out/mini_sample.json";
         exp.readExperimentList(configPath);
         exp.printExperimentList();
 
@@ -164,7 +181,11 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
             JsonNode singleExperiment = exp.experimentSet.get(experiment);
             HashMap<String,String> singleExperimentConfig = exp.readExperimentConfigs(singleExperiment);
             exp.runDescriptiveAnalysis(singleExperimentConfig);
-            exp.runAxiomValidation(singleExperimentConfig);
+            String datalog = exp.runAxiomValidation(singleExperimentConfig);
+            String outPath = "/home/valentina/git-repos/data-repos/test_diso_out/mini_diso/" + experiment +"_datalogrules.txt";
+            try{
+            exp.printDatalogToFile(datalog, outPath);
+            }catch( Exception e){e.printStackTrace();}
         }
     }
    

@@ -4,8 +4,8 @@ import json
 import copy
 
 
-repo_path = "/home/valentina/git-repos/data-repos/diso_onto_only";
-
+#repo_path = "/home/valentina/git-repos/data-repos/diso_onto_only";
+repo_path = "/home/valentina/git-repos/data-repos/mini_diso";
 onto_classifications = ["agentic", "ambient-intelligence","mid-level","risk-management",
                         "digital-twins", "robotics", "smart-environments", "information-exchange", "upper-level",
                         "cyber-security","situation-awareness","context-awareness", "information-security"]
@@ -39,15 +39,17 @@ for category in onto_folders:
 
 print(f"We find {count_owl} OWL ontologies and {count_ttl} ttl ontologies")
 owl_categories = list(owl_onto_collect.keys())
-for key in owl_categories:
-    print(key)
-    for onto in owl_onto_collect[key]:
+for category in owl_categories:
+    if owl_onto_collect[category]:
+        print(category)
+    for onto in owl_onto_collect[category]:
         print(onto)
 
 ttl_categories = list(ttl_onto_collect.keys())
-for key in ttl_categories:
-    print(key)
-    for onto in ttl_onto_collect[key]:
+for category in ttl_categories:
+    if ttl_onto_collect[category]:
+        print(category)
+    for onto in ttl_onto_collect[category]:
         print(onto)
 
 
@@ -58,7 +60,16 @@ experiment_setup= {
     "onto_class": ""
 
 }
-all_onto_collect = owl_onto_collect | ttl_onto_collect
+#TODO the code doesn't work if one of the folders/ categories is missing, and it should
+all_onto_collect = dict()
+for category, ontology_list in owl_onto_collect.items():
+    all_onto_collect[category] = ontology_list
+for category, ontology_list in ttl_onto_collect.items():
+    if category in all_onto_collect.keys():
+        all_onto_collect[category] = all_onto_collect[category] + ontology_list
+    else:
+        all_onto_collect[category] = ontology_list
+print(all_onto_collect)
 experiment_config = {}
 count_experiment = 0
 for category_path, ontolist in all_onto_collect.items():
@@ -83,7 +94,7 @@ for category_path, ontolist in all_onto_collect.items():
 
 
 
-outpath = "/home/valentina/git-repos/data-repos/test_diso_out/sample.json"
+outpath = "/home/valentina/git-repos/data-repos/test_diso_out/mini_sample.json"
 json_str = json.dumps(experiment_config, indent=4)
 with open(outpath, "w") as f:
     f.write(json_str)
