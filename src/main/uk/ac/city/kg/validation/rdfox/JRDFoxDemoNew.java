@@ -63,7 +63,10 @@ public class JRDFoxDemoNew {
         // store connections implement the AutoCloseable interface so they can be used in   	    	
         // try-with-resources statements.
     	
-    	String licenseContent = Files.readString(Path.of("C:/Users/Ernes/RDFox_OST/RDFox-win64-x86_64-7.7/RDFox.lic"));
+        /* Set path to license here
+         */
+    	//String licenseContent = Files.readString(Path.of("C:/Users/Ernes/RDFox_OST/RDFox-win64-x86_64-7.7/RDFox.lic"));
+        String licenseContent = Files.readString(Path.of("/home/valentina/local-repos/licenses/RDFox.lic"));
     	
     	Map<String, String> serverParams = new HashMap<>();
     	serverParams.put("license.content", licenseContent);

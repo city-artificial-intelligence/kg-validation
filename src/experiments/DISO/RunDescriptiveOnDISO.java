@@ -175,6 +175,7 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
         RunDescriptiveOnDISO exp = new RunDescriptiveOnDISO();
         String configPath = "/home/valentina/git-repos/data-repos/test_diso_out/mini_sample.json";
         exp.readExperimentList(configPath);
+        //TODO use ordered Map to collect experiments from JSON
         exp.printExperimentList();
 
         for(String experiment:exp.experimentSet.keySet()){

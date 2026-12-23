@@ -1,0 +1,14 @@
+{
+    "experiment1": {
+        "onto_name": "test-data-existential",
+        "onto_format": "ttl",
+        "onto_path": "/home/valentina/Data/protege_ontologies/test-data-existential.owl",
+        "onto_class": "micro-onto"
+    },
+    "experiment2": {
+        "onto_name": "test-object-existential",
+        "onto_format": "ttl",
+        "onto_path": "/home/valentina/Data/protege_ontologies/test-object-existential.owl",
+        "onto_class": "micro-onto"
+    }
+}

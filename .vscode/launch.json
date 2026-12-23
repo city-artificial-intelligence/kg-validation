@@ -3,6 +3,21 @@
   "configurations": [
     {
         "type": "java",
+        "name": "RunValidationOnMicro",
+        "request": "launch",
+        "mainClass": "micro_ontologies.RunValidationOnMicro",
+        "projectName": "kg-quality-ontology-driven-kg-validation",
+        "vmArgs": "-Xms500M -Xmx2G -DentityExpansionLimit=10000000 --add-opens=java.base/java.lang=ALL-UNNAMED"
+    },
+    {
+        "type": "java",
+        "name": "JRDFoxDemoNew",
+        "request": "launch",
+        "mainClass": "uk.ac.city.kg.validation.rdfox.JRDFoxDemoNew",
+        "projectName": "kg-quality-ontology-driven-kg-validation"
+    },
+    {
+        "type": "java",
         "name": "RunConstraintValidator",
         "request": "launch",
         "mainClass": "uk.ac.city.kg.validation.RunConstraintValidator",
