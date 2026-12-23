@@ -116,17 +116,17 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
             return;
         }
         HashMap<String,String> collectCounts = collectStats.collectSubSetStastitics(inputOnto);
-        for(String metric:collectCounts.keySet()){
-            System.out.println(metric + "\t" + collectCounts.get(metric));
-        }
+        //for(String metric:collectCounts.keySet()){
+          //  System.out.println(metric + "\t" + collectCounts.get(metric));
+       // }
 
         HashMap<String,String> axiomTypeCounts = collectStats.collectAxiomTypes(inputOnto);
-        for(String type:axiomTypeCounts.keySet()){
-            String count = axiomTypeCounts.get(type);
-            if (Integer.valueOf(count)>0){
-            System.out.println(type + "\t" + count);
-            }
-        }
+        //for(String type:axiomTypeCounts.keySet()){
+         //   String count = axiomTypeCounts.get(type);
+        //    if (Integer.valueOf(count)>0){
+        //    System.out.println(type + "\t" + count);
+         //   }
+        //}
     }
     
     public String runAxiomValidation(HashMap<String,String> singleExperimentConfig){
@@ -159,7 +159,7 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
 
     }
 
-    public void printDescriptiveAnalysisToFile(){
+    public void printDescriptiveAnalysisToFile(String outPath){
 
         
     }
@@ -180,11 +180,17 @@ public class RunDescriptiveOnDISO implements ExperimentListInterface{
         for(String experiment:exp.experimentSet.keySet()){
             JsonNode singleExperiment = exp.experimentSet.get(experiment);
             HashMap<String,String> singleExperimentConfig = exp.readExperimentConfigs(singleExperiment);
+            String onto_name = singleExperimentConfig.get("onto_name") ;
             exp.runDescriptiveAnalysis(singleExperimentConfig);
+            String outPath = "/home/valentina/git-repos/data-repos/test_diso_out/mini_diso/" + experiment +"_" + onto_name + "description.txt";
+            exp.printDescriptiveAnalysisToFile(outPath);
+
+
             String datalog = exp.runAxiomValidation(singleExperimentConfig);
-            String outPath = "/home/valentina/git-repos/data-repos/test_diso_out/mini_diso/" + experiment +"_datalogrules.txt";
+            
+            String outPath2 = "/home/valentina/git-repos/data-repos/test_diso_out/mini_diso/" + experiment +"_" + onto_name + "_datalogrules.txt";
             try{
-            exp.printDatalogToFile(datalog, outPath);
+            exp.printDatalogToFile(datalog, outPath2);
             }catch( Exception e){e.printStackTrace();}
         }
     }
